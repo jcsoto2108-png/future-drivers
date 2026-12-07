@@ -1,0 +1,144 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Mis Alumnos</ui:define>
+    <ui:define name="eyebrow">ÁREA ACADÉMICA</ui:define>
+    <ui:define name="heading">Mis Alumnos</ui:define>
+
+    <ui:define name="content">
+
+        <!-- Resumen -->
+        <div class="card">
+            <h2>Alumnos asignados</h2>
+            <p>
+                Consulta la información de los alumnos que se encuentran
+                asignados a tus clases teóricas y prácticas.
+            </p>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>Total de alumnos</h3>
+                    <h2>
+                        <h:outputText value="#{instructorAlumnoBean.totalAlumnos}"/>
+                    </h2>
+                    <p>Alumnos asignados a tus clases</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buscador -->
+        <div class="card">
+            <h3>Buscar alumno</h3>
+
+            <h:form id="formBusqueda">
+
+                <div class="form-group">
+                    <h:outputLabel for="filtro" value="Nombre o DNI"/>
+                    <h:inputText id="filtro"
+                                 value="#{instructorAlumnoBean.filtro}"
+                                 styleClass="form-control"
+                                 placeholder="Ingrese nombre, apellido o DNI"/>
+                </div>
+
+                <div class="form-actions">
+                    <h:commandButton value="Buscar"
+                                     action="#{instructorAlumnoBean.buscar}"
+                                     styleClass="btn btn-primary"/>
+
+                    <h:commandButton value="Limpiar"
+                                     action="#{instructorAlumnoBean.limpiar}"
+                                     styleClass="btn btn-secondary"
+                                     immediate="true"/>
+                </div>
+
+            </h:form>
+        </div>
+
+        <!-- Listado -->
+        <div class="card">
+            <h3>Listado de alumnos</h3>
+
+            <h:form id="formAlumnos">
+
+                <h:panelGroup layout="block"
+                              rendered="#{not empty instructorAlumnoBean.alumnos}">
+
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>DNI</th>
+                                    <th>Alumno</th>
+                                    <th>Contacto</th>
+                                    <th>Licencia</th>
+                                    <th>Paquete</th>
+                                    <th>Matrícula</th>
+                                    <th>Clases</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <ui:repeat value="#{instructorAlumnoBean.alumnos}"
+                                           var="alumno">
+
+                                    <tr>
+                                        <td>
+                                            <h:outputText value="#{alumno.dni}"/>
+                                        </td>
+
+                                        <td>
+                                            <h:outputText value="#{alumno.nombreCompleto}"/>
+                                        </td>
+
+                                        <td>
+                                            <h:outputText value="#{alumno.telefono}"/>
+                                            <br/>
+                                            <h:outputText value="#{alumno.email}"/>
+                                        </td>
+
+                                        <td>
+                                            <h:outputText value="#{alumno.categoriaLicencia}"/>
+                                        </td>
+
+                                        <td>
+                                            <h:outputText value="#{alumno.nombrePaquete}"/>
+                                        </td>
+
+                                        <td>
+                                            <h:outputText value="#{alumno.estadoMatricula}"/>
+                                        </td>
+
+                                        <td>
+                                            <h:outputText value="#{alumno.clasesCompletadas}"/>
+                                            /
+                                            <h:outputText value="#{alumno.totalClases}"/>
+                                        </td>
+                                    </tr>
+
+                                </ui:repeat>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </h:panelGroup>
+
+                <!-- Mensaje cuando no existen alumnos -->
+                <h:panelGroup layout="block"
+                              rendered="#{empty instructorAlumnoBean.alumnos}">
+
+                    <div class="alert alert-info">
+                        No tienes alumnos asignados o no se encontraron
+                        resultados con el filtro ingresado.
+                    </div>
+
+                </h:panelGroup>
+
+            </h:form>
+        </div>
+
+    </ui:define>
+</ui:composition>

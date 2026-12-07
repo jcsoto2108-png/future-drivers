@@ -1,0 +1,83 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">
+        Panel de Instructor
+    </ui:define>
+
+    <ui:define name="eyebrow">
+        ÁREA ACADÉMICA
+    </ui:define>
+
+    <ui:define name="heading">
+        Panel de Instructor
+    </ui:define>
+
+    <ui:define name="content">
+
+        <!-- BIENVENIDA -->
+        <div class="card">
+            <h2>Bienvenido al área de Instructores</h2>
+
+            <p>
+                Desde aquí podrás consultar tus actividades académicas,
+                horarios, clases, evaluaciones y registrar matrículas
+                de nuevos alumnos.
+            </p>
+        </div>
+
+        <!-- TARJETAS DEL DASHBOARD -->
+        <div class="dashboard-grid">
+
+            <!-- HORARIOS -->
+            <div class="card">
+                <h3>Mis horarios</h3>
+
+                <p>
+                    Consulta tus horarios asignados y las actividades
+                    programadas para tus clases.
+                </p>
+
+                <h:link outcome="/instructor/horarios.xhtml"
+                        styleClass="btn btn-primary">
+                    Ver horarios
+                </h:link>
+            </div>
+
+            <!-- CLASES Y EVALUACIONES -->
+            <div class="card">
+                <h3>Clases y Evaluaciones</h3>
+
+                <p>
+                    Consulta tus clases y registra o revisa las
+                    evaluaciones de tus alumnos.
+                </p>
+
+                <h:link outcome="/instructor/clases-evaluacion.xhtml"
+                        styleClass="btn btn-primary">
+                    Ver clases y evaluaciones
+                </h:link>
+            </div>
+
+            <!-- REGISTRAR MATRÍCULA -->
+            <div class="card">
+                <h3>Registrar matrícula</h3>
+
+                <p>
+                    Registra nuevos alumnos o matricula alumnos existentes
+                    utilizando el formulario compartido del sistema.
+                </p>
+
+                <h:link outcome="/administrador/registrar-matricula.xhtml"
+                        styleClass="btn btn-primary">
+                    Registrar matrícula
+                </h:link>
+            </div>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,46 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Dashboard</ui:define>
+    <ui:define name="eyebrow">PANEL DE CONTROL</ui:define>
+    <ui:define name="heading">Resumen general</ui:define>
+
+    <ui:define name="content">
+        <section class="fd-hero-banner">
+            <div class="fd-eyebrow" style="color:#FDBA74;">FUTURE DRIVERS</div>
+            <h2>¡Bienvenido al sistema!</h2>
+            <p>Administra las operaciones de tu escuela de conductores desde un solo lugar.</p>
+        </section>
+
+        <section class="fd-kpi-grid">
+            <div class="fd-card">
+                <div>Alumnos registrados</div>
+                <div class="fd-kpi-value">#{dashboardBean.totalAlumnos}</div>
+                <div style="color:#94A3B8;font-size:0.78rem;">Total en sistema</div>
+            </div>
+            <div class="fd-card">
+                <div>Matrículas del mes</div>
+                <div class="fd-kpi-value">#{dashboardBean.matriculasMes}</div>
+                <div style="color:#94A3B8;font-size:0.78rem;">Periodo actual</div>
+            </div>
+            <div class="fd-card">
+                <div>Instructores activos</div>
+                <div class="fd-kpi-value">#{dashboardBean.instructoresActivos}</div>
+                <div style="color:#94A3B8;font-size:0.78rem;">Habilitados</div>
+            </div>
+            <div class="fd-card">
+                <div>Vehículos disponibles</div>
+                <div class="fd-kpi-value">#{dashboardBean.vehiculosDisponibles}</div>
+                <div style="color:#94A3B8;font-size:0.78rem;">Listos para ruta</div>
+            </div>
+        </section>
+
+        <section class="fd-card">
+            <h3 style="font-size:1.1rem;margin-bottom:0.35rem;">Accesos del sistema</h3>
+            <p style="color:#64748B;font-size:0.9rem;">Panel operativo conectado a los módulos de Future Drivers.</p>
+            <span class="fd-badge-role">Sesión activa: #{sesionBean.rolEtiqueta}</span>
+        </section>
+    </ui:define>
+</ui:composition>

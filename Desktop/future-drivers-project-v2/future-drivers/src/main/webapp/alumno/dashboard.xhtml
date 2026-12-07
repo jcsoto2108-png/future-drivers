@@ -1,0 +1,233 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Mi Panel</ui:define>
+    <ui:define name="eyebrow">PORTAL DEL ALUMNO</ui:define>
+
+    <ui:define name="content">
+
+        <div class="alumno-dashboard">
+
+            <!-- BIENVENIDA -->
+            <section class="alumno-bienvenida">
+
+                <div class="alumno-bienvenida-texto">
+                    <span class="alumno-etiqueta">
+                        FUTURE DRIVERS
+                    </span>
+
+                    <h1>
+                        ¡Hola, #{sesionBean.nombres}!
+                    </h1>
+
+                    <p>
+                        Bienvenido a tu espacio de aprendizaje.
+                        Aquí puedes consultar tus cursos,
+                        horarios, pagos y progreso.
+                    </p>
+                </div>
+
+                <div class="alumno-avatar">
+                    #{sesionBean.inicialUsuario}
+                </div>
+
+            </section>
+
+            <!-- RESUMEN -->
+            <section class="alumno-resumen">
+
+                <article class="alumno-stat-card">
+                    <div class="alumno-stat-icon azul">
+                        <i class="pi pi-book"></i>
+                    </div>
+
+                    <div>
+                        <span>Mis cursos</span>
+                        <strong>0</strong>
+                        <small>Cursos inscritos</small>
+                    </div>
+                </article>
+
+                <article class="alumno-stat-card">
+                    <div class="alumno-stat-icon naranja">
+                        <i class="pi pi-chart-line"></i>
+                    </div>
+
+                    <div>
+                        <span>Mi progreso</span>
+                        <strong>0%</strong>
+                        <small>Avance de aprendizaje</small>
+                    </div>
+                </article>
+
+                <article class="alumno-stat-card">
+                    <div class="alumno-stat-icon verde">
+                        <i class="pi pi-calendar"></i>
+                    </div>
+
+                    <div>
+                        <span>Próximas clases</span>
+                        <strong>0</strong>
+                        <small>Clases programadas</small>
+                    </div>
+                </article>
+
+                <article class="alumno-stat-card">
+                    <div class="alumno-stat-icon rojo">
+                        <i class="pi pi-wallet"></i>
+                    </div>
+
+                    <div>
+                        <span>Pagos pendientes</span>
+                        <strong>0</strong>
+                        <small>Por regularizar</small>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- MODULOS -->
+            <section class="alumno-seccion">
+
+                <div class="alumno-seccion-header">
+                    <div>
+                        <h2>Mi formación</h2>
+                        <p>Gestiona tu aprendizaje desde aquí.</p>
+                    </div>
+                </div>
+
+                <div class="alumno-modulos">
+
+                    <article class="alumno-modulo">
+                        <div class="alumno-modulo-icon azul">
+                            <i class="pi pi-book"></i>
+                        </div>
+
+                        <h3>Mis cursos</h3>
+
+                        <p>
+                            Consulta los paquetes y cursos
+                            en los que estás matriculado.
+                        </p>
+
+                        <span class="alumno-proximamente">
+                            En desarrollo
+                        </span>
+                    </article>
+
+                    <article class="alumno-modulo">
+                        <div class="alumno-modulo-icon naranja">
+                            <i class="pi pi-calendar"></i>
+                        </div>
+
+                        <h3>Mis horarios</h3>
+
+                        <p>
+                            Revisa tus clases teóricas,
+                            prácticas y próximos horarios.
+                        </p>
+
+                        <span class="alumno-proximamente">
+                            En desarrollo
+                        </span>
+                    </article>
+
+                    <article class="alumno-modulo">
+                        <div class="alumno-modulo-icon verde">
+                            <i class="pi pi-chart-bar"></i>
+                        </div>
+
+                        <h3>Mi progreso</h3>
+
+                        <p>
+                            Consulta tu avance y las clases
+                            que has completado.
+                        </p>
+
+                        <span class="alumno-proximamente">
+                            En desarrollo
+                        </span>
+                    </article>
+
+                    <article class="alumno-modulo">
+                        <div class="alumno-modulo-icon rojo">
+                            <i class="pi pi-wallet"></i>
+                        </div>
+
+                        <h3>Mis pagos</h3>
+
+                        <p>
+                            Consulta tus pagos realizados
+                            y montos pendientes.
+                        </p>
+
+                        <span class="alumno-proximamente">
+                            En desarrollo
+                        </span>
+                    </article>
+
+                    <article class="alumno-modulo">
+                        <div class="alumno-modulo-icon morado">
+                            <i class="pi pi-file"></i>
+                        </div>
+
+                        <h3>Mis documentos</h3>
+
+                        <p>
+                            Consulta el estado de tus
+                            documentos de matrícula.
+                        </p>
+
+                        <span class="alumno-proximamente">
+                            En desarrollo
+                        </span>
+                    </article>
+
+                    <article class="alumno-modulo">
+                        <div class="alumno-modulo-icon azul">
+                            <i class="pi pi-check-circle"></i>
+                        </div>
+
+                        <h3>Simulacro de examen</h3>
+
+                        <p>
+                            Practica tus conocimientos
+                            para el examen de reglas de tránsito.
+                        </p>
+
+                        <h:link outcome="/simulacro.xhtml"
+                                styleClass="alumno-modulo-link"
+                                value="Ingresar al simulacro">
+                        </h:link>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- INFORMACION -->
+            <section class="alumno-consejo">
+
+                <div class="alumno-consejo-icon">
+                    <i class="pi pi-info-circle"></i>
+                </div>
+
+                <div>
+                    <h3>¡Sigue avanzando!</h3>
+                    <p>
+                        Revisa tus horarios y mantente al día
+                        con tus clases para alcanzar tu objetivo
+                        de obtener tu licencia de conducir.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>

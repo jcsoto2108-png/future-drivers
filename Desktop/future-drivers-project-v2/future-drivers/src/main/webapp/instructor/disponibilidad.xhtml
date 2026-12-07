@@ -1,0 +1,271 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Mi Disponibilidad</ui:define>
+    <ui:define name="eyebrow">ÁREA ACADÉMICA</ui:define>
+    <ui:define name="heading">Mi Disponibilidad</ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="formDisponibilidad">
+
+            <!-- Mensajes generales y errores de validación -->
+            <h:messages globalOnly="false" styleClass="alert" />
+
+            <!-- REGISTRAR DISPONIBILIDAD -->
+            <div class="card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Registrar disponibilidad</h2>
+                        <p>
+                            Registra los días y horarios en los que
+                            puedes impartir clases.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <!-- FECHA -->
+                    <div class="form-group">
+                        <h:outputLabel for="fecha"
+                                       value="Fecha disponible" />
+
+                        <h:inputText id="fecha"
+                                     type="date"
+                                     value="#{disponibilidadInstructorBean.fecha}"
+                                     required="true"
+                                     requiredMessage="Selecciona una fecha.">
+
+                            <f:convertDateTime type="localDate"
+                                               pattern="yyyy-MM-dd" />
+                        </h:inputText>
+                    </div>
+
+                    <!-- HORA DE INICIO -->
+                    <div class="form-group">
+                        <h:outputLabel for="horaInicio"
+                                       value="Hora de inicio" />
+
+                        <h:inputText id="horaInicio"
+                                     type="time"
+                                     value="#{disponibilidadInstructorBean.horaInicio}"
+                                     required="true"
+                                     requiredMessage="Selecciona la hora de inicio.">
+
+                            <f:convertDateTime type="localTime"
+                                               pattern="HH:mm" />
+                        </h:inputText>
+                    </div>
+
+                    <!-- HORA DE FIN -->
+                    <div class="form-group">
+                        <h:outputLabel for="horaFin"
+                                       value="Hora de fin" />
+
+                        <h:inputText id="horaFin"
+                                     type="time"
+                                     value="#{disponibilidadInstructorBean.horaFin}"
+                                     required="true"
+                                     requiredMessage="Selecciona la hora de fin.">
+
+                            <f:convertDateTime type="localTime"
+                                               pattern="HH:mm" />
+                        </h:inputText>
+                    </div>
+
+                    <!-- MODALIDAD -->
+                    <div class="form-group">
+                        <h:outputLabel for="modalidad"
+                                       value="Modalidad de enseñanza" />
+
+                        <h:selectOneMenu id="modalidad"
+                                         value="#{disponibilidadInstructorBean.modalidad}"
+                                         required="true"
+                                         requiredMessage="Selecciona una modalidad.">
+
+                            <f:selectItem itemValue="PRACTICA"
+                                          itemLabel="Clase práctica" />
+
+                            <f:selectItem itemValue="TEORICA"
+                                          itemLabel="Clase teórica" />
+                        </h:selectOneMenu>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+
+                    <h:commandButton value="Registrar disponibilidad"
+                                     action="#{disponibilidadInstructorBean.registrarDisponibilidad}"
+                                     styleClass="btn btn-primary" />
+
+                    <h:commandButton value="Limpiar"
+                                     action="#{disponibilidadInstructorBean.limpiarFormulario}"
+                                     immediate="true"
+                                     styleClass="btn btn-secondary" />
+
+                </div>
+
+                <p class="form-help">
+                    Tu disponibilidad se registra automáticamente
+                    después de validar que no existan conflictos de horario.
+                    No necesita aprobación del administrador.
+                </p>
+
+            </div>
+
+            <!-- LISTADO DE DISPONIBILIDADES -->
+            <div class="card">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Mis disponibilidades registradas</h2>
+                        <p>
+                            Consulta los días y horarios que has registrado.
+                        </p>
+                    </div>
+
+                    <h:commandButton value="Actualizar"
+                                     action="#{disponibilidadInstructorBean.cargarDisponibilidades}"
+                                     styleClass="btn btn-secondary" />
+                </div>
+
+                <h:panelGroup id="listaDisponibilidades"
+                              layout="block">
+
+                    <ui:repeat value="#{disponibilidadInstructorBean.disponibilidades}"
+                               var="d">
+
+                        <div class="card schedule-row">
+
+                            <!-- FECHA Y HORARIO -->
+                            <div class="schedule-time">
+
+                                <strong>#{d.fecha}</strong>
+
+                                <span>
+                                    #{d.horaInicio} - #{d.horaFin}
+                                </span>
+
+                            </div>
+
+                            <!-- MODALIDAD Y VEHÍCULO -->
+                            <div class="schedule-modality">
+
+                                <h:panelGroup rendered="#{d.modalidad eq 'PRACTICA'}"
+                                              layout="block">
+
+                                    <span class="badge badge-practica">
+                                        Clase práctica
+                                    </span>
+
+                                    <small>
+                                        El vehículo se asignará al programar
+                                        la clase.
+                                    </small>
+
+                                </h:panelGroup>
+
+                                <h:panelGroup rendered="#{d.modalidad eq 'TEORICA'}"
+                                              layout="block">
+
+                                    <span class="badge badge-teorica">
+                                        Clase teórica
+                                    </span>
+
+                                </h:panelGroup>
+
+                                <h:panelGroup rendered="#{not empty d.placaVehiculo}"
+                                              layout="block">
+
+                                    <small>
+                                        Vehículo: #{d.placaVehiculo}
+                                    </small>
+
+                                </h:panelGroup>
+
+                            </div>
+
+                            <!-- ESTADO -->
+                            <div class="schedule-actions">
+
+                                <h:panelGroup rendered="#{d.estado eq 'DISPONIBLE'}">
+                                    <span class="badge badge-success">
+                                        Disponible
+                                    </span>
+                                </h:panelGroup>
+
+                                <h:panelGroup rendered="#{d.estado eq 'RESERVADO'}">
+                                    <span class="badge badge-info">
+                                        Reservada para una clase
+                                    </span>
+                                </h:panelGroup>
+
+                                <h:panelGroup rendered="#{d.estado eq 'BLOQUEADO'}">
+                                    <span class="badge">
+                                        Bloqueada
+                                    </span>
+                                </h:panelGroup>
+
+                                <!-- ESTADOS DE REGISTROS ANTERIORES -->
+                                <h:panelGroup rendered="#{d.estado eq 'PENDIENTE'}">
+                                    <span class="badge">
+                                        Pendiente (registro anterior)
+                                    </span>
+                                </h:panelGroup>
+
+                                <h:panelGroup rendered="#{d.estado eq 'RECHAZADO'}">
+                                    <span class="badge badge-danger">
+                                        Rechazada (registro anterior)
+                                    </span>
+                                </h:panelGroup>
+
+                            </div>
+
+                            <!-- ELIMINAR DISPONIBILIDAD -->
+                            <div class="schedule-actions">
+
+                                <h:commandButton value="Eliminar"
+                                                 action="#{disponibilidadInstructorBean.eliminarDisponibilidad(d.idDisponibilidad)}"
+                                                 rendered="#{d.estado eq 'DISPONIBLE'}"
+                                                 styleClass="btn btn-danger"
+                                                 onclick="return confirm('¿Deseas eliminar esta disponibilidad?');" />
+
+                            </div>
+
+                        </div>
+
+                    </ui:repeat>
+
+                    <!-- SIN REGISTROS -->
+                    <h:panelGroup
+                            rendered="#{empty disponibilidadInstructorBean.disponibilidades}"
+                            layout="block">
+
+                        <div class="empty-state">
+                            <h3>Aún no tienes disponibilidades</h3>
+
+                            <p>
+                                Registra tus fechas y horarios disponibles.
+                                El sistema validará y guardará tu disponibilidad
+                                automáticamente.
+                            </p>
+                        </div>
+
+                    </h:panelGroup>
+
+                </h:panelGroup>
+
+            </div>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

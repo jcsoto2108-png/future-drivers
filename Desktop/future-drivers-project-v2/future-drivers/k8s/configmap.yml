@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fd-config
+  namespace: future-drivers
+data:
+  DB_URL: "jdbc:mysql://fd-mysql:3306/future_drivers?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Lima"
+  DB_USER: "fd_user"

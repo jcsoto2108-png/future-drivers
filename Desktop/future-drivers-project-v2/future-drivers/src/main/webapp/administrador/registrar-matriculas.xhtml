@@ -1,0 +1,712 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Formulario de Matrícula</ui:define>
+    <ui:define name="eyebrow">MATRÍCULAS Y PAGOS</ui:define>
+
+    <ui:define name="content">
+
+        <div class="mat-sheet">
+
+            <div class="mat-header">
+                <h2 class="mat-title">FORMULARIO DE MATRÍCULA</h2>
+                <p class="mat-subtitle">
+                    Escuela de Conductores - Registro de Alumnos y Paquetes
+                </p>
+                <div class="mat-divider"></div>
+            </div>
+
+            <h:form id="formMatricula" enctype="multipart/form-data">
+
+                <h:messages id="mensajes"
+                            globalOnly="true"
+                            styleClass="alert-box"
+                            infoClass="alert-success"
+                            errorClass="alert-danger"
+                            warnClass="alert-warning"/>
+
+                <!-- ====================================== -->
+                <!-- CONSTANCIA DE MATRÍCULA                -->
+                <!-- ====================================== -->
+
+                <h:panelGroup id="constanciaModalBox"
+                              layout="block"
+                              rendered="#{matriculaBean.matriculaCompletada}"
+                              styleClass="mat-receipt-card">
+
+                    <div class="mat-receipt-head">
+                        <h3>¡MATRÍCULA REGISTRADA!</h3>
+                        <p>Constancia Digital de Inscripción</p>
+
+                        <span class="mat-receipt-code">
+                            CÓDIGO: MAT-#{matriculaBean.ultimaMatriculaId}
+                        </span>
+                    </div>
+
+                    <div class="mat-receipt-body">
+
+                        <div class="mat-receipt-grid">
+
+                            <div>
+                                <span class="text-muted">Alumno</span>
+                                <strong>
+                                    #{matriculaBean.nombresPostulante}
+                                    #{matriculaBean.apellidosPostulante}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span class="text-muted">DNI</span>
+                                <strong>#{matriculaBean.dniPostulante}</strong>
+                            </div>
+
+                            <div>
+                                <span class="text-muted">Fecha</span>
+                                <strong>
+                                    <h:outputText value="#{matriculaBean.fechaMatricula}">
+                                        <f:convertDateTime type="localDate"
+                                                           pattern="dd/MM/yyyy"/>
+                                    </h:outputText>
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span class="text-muted">Paquete</span>
+                                <strong>#{matriculaBean.nombrePaqueteActual}</strong>
+                            </div>
+
+                        </div>
+
+                        <!-- CREDENCIALES DEL ALUMNO NUEVO -->
+
+                        <h:panelGroup layout="block"
+                                      rendered="#{matriculaBean.correoCredencial != null}"
+                                      styleClass="mat-credentials-card">
+
+                            <h3>CUENTA DE ACCESO DEL ALUMNO</h3>
+
+                            <p>
+                                Se ha creado una cuenta para ingresar al sistema
+                                FUTURE DRIVERS.
+                            </p>
+
+                            <div class="mat-credential-item">
+                                <span>Correo de acceso</span>
+                                <strong>#{matriculaBean.correoCredencial}</strong>
+                            </div>
+
+                            <div class="mat-credential-item">
+                                <span>Contraseña inicial</span>
+                                <strong>#{matriculaBean.contrasenaInicial}</strong>
+                            </div>
+
+                            <p class="mat-credential-warning">
+                                Por seguridad, se recomienda cambiar la contraseña
+                                después del primer inicio de sesión.
+                            </p>
+
+                        </h:panelGroup>
+
+                        <div class="mat-receipt-total">
+                            <span>Total de matrícula:</span>
+                            <strong>S/ #{matriculaBean.montoCalculado}</strong>
+                        </div>
+
+                        <div class="mat-receipt-actions">
+
+                            <button type="button"
+                                    onclick="window.print()"
+                                    class="btn btn-secondary">
+                                Imprimir / Guardar PDF
+                            </button>
+
+                            <h:commandButton value="Registrar otra matrícula"
+                                             action="#{matriculaBean.nuevaMatricula}"
+                                             styleClass="btn btn-primary"/>
+
+                        </div>
+
+                    </div>
+
+                </h:panelGroup>
+
+                <!-- ====================================== -->
+                <!-- FORMULARIO PRINCIPAL                   -->
+                <!-- ====================================== -->
+
+                <h:panelGroup id="formularioContenido"
+                              layout="block"
+                              rendered="#{not matriculaBean.matriculaCompletada}">
+
+                    <!-- 1. DATOS DEL ALUMNO -->
+
+                    <div class="section-banner">
+                        <span>1. Datos del Alumno</span>
+                    </div>
+
+                    <!-- AUTOMATRÍCULA -->
+
+                    <h:panelGroup layout="block"
+                                  rendered="#{sesionBean.esAlumno}">
+
+                        <div class="payment-channel-box">
+                            <strong>Automatrícula</strong>
+                            <p class="payment-info">
+                                La matrícula se registrará automáticamente
+                                con tu propia cuenta de alumno.
+                            </p>
+                        </div>
+
+                    </h:panelGroup>
+
+                    <!-- REGISTRO DE ALUMNO NUEVO -->
+
+                    <h:panelGroup id="datosNuevoAlumno"
+                                  layout="block"
+                                  rendered="#{not sesionBean.esAlumno}">
+
+                        <div class="form-grid-3">
+
+                            <div class="form-group">
+                                <label>DNI *</label>
+
+                                <h:inputText
+                                        value="#{matriculaBean.dniPostulante}"
+                                        maxlength="8"
+                                        styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Nombres completos *</label>
+
+                                <h:inputText
+                                        value="#{matriculaBean.nombresPostulante}"
+                                        styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Apellidos completos *</label>
+
+                                <h:inputText
+                                        value="#{matriculaBean.apellidosPostulante}"
+                                        styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Teléfono / WhatsApp *</label>
+
+                                <h:inputText
+                                        value="#{matriculaBean.telefonoPostulante}"
+                                        maxlength="15"
+                                        styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Categoría de licencia *</label>
+
+                                <h:selectOneMenu
+                                        value="#{matriculaBean.categoriaLicencia}"
+                                        styleClass="form-control custom-select">
+
+                                    <f:selectItem
+                                            itemLabel="-- Selecciona una categoría --"
+                                            itemValue="#{null}"
+                                            noSelectionOption="true"/>
+
+                                    <f:selectItem itemValue="AI" itemLabel="AI"/>
+                                    <f:selectItem itemValue="AIIA" itemLabel="AIIA"/>
+                                    <f:selectItem itemValue="AIIB" itemLabel="AIIB"/>
+                                    <f:selectItem itemValue="AIIIA" itemLabel="AIIIA"/>
+                                    <f:selectItem itemValue="AIIIB" itemLabel="AIIIB"/>
+                                    <f:selectItem itemValue="AIIIC" itemLabel="AIIIC"/>
+
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Fecha de matrícula</label>
+
+                                <h:outputText value="#{matriculaBean.fechaMatricula}">
+                                    <f:convertDateTime type="localDate"
+                                                       pattern="dd/MM/yyyy"/>
+                                </h:outputText>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label>Correo de acceso</label>
+
+                            <p class="mat-hint">
+                                Se generará automáticamente usando FD + DNI
+                                + @FutureDrivers.com.
+                            </p>
+                        </div>
+
+                        <!-- DOCUMENTOS OPCIONALES -->
+
+                        <div class="form-grid-2 mt-3">
+
+                            <div class="form-group">
+                                <label>Adjuntar DNI (opcional)</label>
+
+                                <h:inputFile
+                                        value="#{matriculaBean.archivoDni}"
+                                        styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Adjuntar examen médico (opcional)</label>
+
+                                <h:inputFile
+                                        value="#{matriculaBean.archivoExamenMedico}"
+                                        styleClass="form-control"/>
+                            </div>
+
+                        </div>
+
+                    </h:panelGroup>
+
+                    <!-- ====================================== -->
+                    <!-- 2. INSTRUCTORES Y HORARIOS             -->
+                    <!-- ====================================== -->
+
+                    <div class="section-banner">
+                        <span>2. Instructores y Horarios Disponibles</span>
+                    </div>
+
+                    <p class="mat-hint">
+                        Selecciona uno o varios horarios disponibles.
+                        Cada horario seleccionado generará una clase dentro
+                        de esta misma matrícula.
+                    </p>
+
+                    <div class="payment-channel-box">
+                        <strong>Disponibilidad de instructores</strong>
+
+                        <p class="payment-info">
+                            Los horarios que aparecen aquí fueron publicados
+                            por los instructores y están disponibles para reservar.
+                        </p>
+                    </div>
+
+                    <div class="mat-schedule-actions">
+
+                        <h:commandButton
+                                value="Actualizar horarios disponibles"
+                                action="#{matriculaBean.cargarHorariosDisponibles}"
+                                styleClass="btn btn-secondary"/>
+
+                    </div>
+
+                    <h:panelGroup id="horariosPanel" layout="block">
+
+                        <h:panelGroup layout="block"
+                                      rendered="#{empty matriculaBean.horariosDisponibles}">
+
+                            <div class="payment-channel-box">
+                                <strong>No hay horarios disponibles</strong>
+
+                                <p class="payment-info">
+                                    Actualmente no existen horarios publicados
+                                    por los instructores. Intenta actualizar
+                                    la lista más tarde.
+                                </p>
+                            </div>
+
+                        </h:panelGroup>
+
+                        <h:panelGroup layout="block"
+                                      rendered="#{not empty matriculaBean.horariosDisponibles}">
+
+                            <div class="mat-schedule-list">
+
+                                <ui:repeat value="#{matriculaBean.horariosDisponibles}"
+                                           var="horario">
+
+                                    <div class="mat-schedule-item">
+
+                                        <div class="mat-schedule-select">
+
+                                            <h:selectBooleanCheckbox
+                                                    value="#{horario.seleccionado}"/>
+
+                                            <strong>Seleccionar horario</strong>
+
+                                        </div>
+
+                                        <div class="mat-schedule-details">
+
+                                            <div class="mat-schedule-field">
+                                                <span>Instructor</span>
+                                                <strong>
+                                                    #{horario.nombreInstructor}
+                                                </strong>
+                                            </div>
+
+                                            <div class="mat-schedule-field">
+                                                <span>Fecha</span>
+                                                <strong>
+                                                    <h:outputText value="#{horario.fecha}">
+                                                        <f:convertDateTime
+                                                                type="localDate"
+                                                                pattern="dd/MM/yyyy"/>
+                                                    </h:outputText>
+                                                </strong>
+                                            </div>
+
+                                            <div class="mat-schedule-field">
+                                                <span>Hora de inicio</span>
+                                                <strong>
+                                                    <h:outputText value="#{horario.horaInicio}">
+                                                        <f:convertDateTime
+                                                                type="localTime"
+                                                                pattern="HH:mm"/>
+                                                    </h:outputText>
+                                                </strong>
+                                            </div>
+
+                                            <div class="mat-schedule-field">
+                                                <span>Hora de fin</span>
+                                                <strong>
+                                                    <h:outputText value="#{horario.horaFin}">
+                                                        <f:convertDateTime
+                                                                type="localTime"
+                                                                pattern="HH:mm"/>
+                                                    </h:outputText>
+                                                </strong>
+                                            </div>
+
+                                            <div class="mat-schedule-field">
+                                                <span>Modalidad</span>
+                                                <strong>
+                                                    #{horario.modalidad}
+                                                </strong>
+                                            </div>
+
+                                            <div class="mat-schedule-field">
+                                                <span>Vehículo</span>
+
+                                                <strong>
+                                                    <h:outputText
+                                                            value="Vehículo #{horario.idVehiculo}"
+                                                            rendered="#{horario.idVehiculo != null}"/>
+
+                                                    <h:outputText
+                                                            value="No requiere vehículo asignado"
+                                                            rendered="#{horario.idVehiculo == null}"/>
+                                                </strong>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </ui:repeat>
+
+                            </div>
+
+                        </h:panelGroup>
+
+                    </h:panelGroup>
+
+                    <!-- ====================================== -->
+                    <!-- 3. PAQUETES                             -->
+                    <!-- ====================================== -->
+
+                    <div class="section-banner">
+                        <span>3. Paquetes Disponibles</span>
+                    </div>
+
+                    <p class="mat-hint">
+                        Selecciona un paquete activo registrado en el sistema.
+                        Los precios se obtienen directamente de la base de datos.
+                    </p>
+
+                    <div class="form-group">
+
+                        <label>Seleccionar paquete *</label>
+
+                        <h:selectOneMenu
+                                value="#{matriculaBean.idPaqueteSeleccionado}"
+                                styleClass="form-control custom-select"
+                                onchange="this.form.submit()">
+
+                            <f:selectItem
+                                    itemLabel="-- Selecciona un paquete --"
+                                    itemValue="#{null}"
+                                    noSelectionOption="true"/>
+
+                            <f:selectItems
+                                    value="#{matriculaBean.paquetes}"
+                                    var="paquete"
+                                    itemValue="#{paquete.id}"
+                                    itemLabel="#{paquete.etiqueta}"/>
+
+                        </h:selectOneMenu>
+
+                    </div>
+
+                    <!-- ====================================== -->
+                    <!-- 4. OFERTAS Y DESCUENTOS                 -->
+                    <!-- ====================================== -->
+
+                    <div class="section-banner">
+                        <span>4. Ofertas y Descuentos</span>
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Seleccionar oferta (opcional)</label>
+
+                        <h:selectOneMenu
+                                value="#{matriculaBean.idOfertaSeleccionada}"
+                                styleClass="form-control custom-select"
+                                onchange="this.form.submit()">
+
+                            <f:selectItem
+                                    itemLabel="Sin oferta"
+                                    itemValue="#{null}"
+                                    noSelectionOption="true"/>
+
+                            <f:selectItems
+                                    value="#{matriculaBean.ofertas}"
+                                    var="oferta"
+                                    itemValue="#{oferta.id}"
+                                    itemLabel="#{oferta.etiqueta}"/>
+
+                        </h:selectOneMenu>
+
+                    </div>
+
+                    <!-- CUPÓN -->
+
+                    <div class="coupon-bar">
+
+                        <div>
+
+                            <strong>¿Tienes un código promocional?</strong>
+
+                            <p class="mat-hint">
+                                Ingresa un cupón autorizado para aplicar
+                                un descuento adicional.
+                            </p>
+
+                            <h:outputText
+                                    id="msgCupon"
+                                    value="#{matriculaBean.mensajeCupon}"
+                                    styleClass="coupon-feedback"/>
+
+                        </div>
+
+                        <div class="coupon-controls">
+
+                            <h:inputText
+                                    id="inputCupon"
+                                    value="#{matriculaBean.codigoCupon}"
+                                    styleClass="form-control coupon-input"/>
+
+                            <h:commandButton
+                                    value="Aplicar cupón"
+                                    action="#{matriculaBean.aplicarCupon}"
+                                    styleClass="btn btn-secondary"/>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ====================================== -->
+                    <!-- 5. INFORMACIÓN DE PAGO                 -->
+                    <!-- ====================================== -->
+
+                    <h:panelGroup layout="block"
+                                  rendered="#{sesionBean.esAdmin or sesionBean.esRecepcionista}">
+
+                        <div class="section-banner">
+                            <span>5. Información de Pago</span>
+                        </div>
+
+                        <h:panelGroup id="pagoPanel"
+                                      layout="block"
+                                      styleClass="payment-card">
+
+                            <h4>Método de pago</h4>
+
+                            <div class="payment-tabs">
+
+                                <h:commandButton
+                                        value="Efectivo"
+                                        action="#{matriculaBean.cambiarMetodoPago('EFECTIVO')}"
+                                        styleClass="pay-tab-btn #{matriculaBean.metodoPago == 'EFECTIVO' ? 'active' : ''}"/>
+
+                                <h:commandButton
+                                        value="Yape / Plin"
+                                        action="#{matriculaBean.cambiarMetodoPago('YAPE_PLIN')}"
+                                        styleClass="pay-tab-btn #{matriculaBean.metodoPago == 'YAPE_PLIN' ? 'active' : ''}"/>
+
+                                <h:commandButton
+                                        value="Transferencia"
+                                        action="#{matriculaBean.cambiarMetodoPago('TRANSFERENCIA')}"
+                                        styleClass="pay-tab-btn #{matriculaBean.metodoPago == 'TRANSFERENCIA' ? 'active' : ''}"/>
+
+                            </div>
+
+                            <h:panelGroup layout="block"
+                                          rendered="#{matriculaBean.metodoPago == 'EFECTIVO'}">
+
+                                <div class="payment-channel-box">
+                                    <span class="badge badge-info">EFECTIVO</span>
+
+                                    <p class="payment-info">
+                                        El pago debe ser recibido y registrado
+                                        por el personal autorizado.
+                                    </p>
+                                </div>
+
+                            </h:panelGroup>
+
+                            <h:panelGroup layout="block"
+                                          rendered="#{matriculaBean.metodoPago == 'YAPE_PLIN'}">
+
+                                <div class="payment-channel-box">
+                                    <span class="badge badge-info">YAPE / PLIN</span>
+
+                                    <p class="payment-info">
+                                        Registra el código de operación cuando
+                                        el pago haya sido verificado.
+                                    </p>
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <label>Número de operación</label>
+
+                                    <h:inputText
+                                            value="#{matriculaBean.numeroOperacion}"
+                                            styleClass="form-control"/>
+                                </div>
+
+                            </h:panelGroup>
+
+                            <h:panelGroup layout="block"
+                                          rendered="#{matriculaBean.metodoPago == 'TRANSFERENCIA'}">
+
+                                <div class="payment-channel-box">
+                                    <span class="badge badge-info">TRANSFERENCIA</span>
+
+                                    <p class="payment-info">
+                                        Registra el código de operación bancaria
+                                        después de verificar el depósito.
+                                    </p>
+                                </div>
+
+                                <div class="form-group mt-3">
+                                    <label>Código de operación bancaria</label>
+
+                                    <h:inputText
+                                            value="#{matriculaBean.numeroOperacion}"
+                                            styleClass="form-control"/>
+                                </div>
+
+                            </h:panelGroup>
+
+                        </h:panelGroup>
+
+                    </h:panelGroup>
+
+                    <h:panelGroup layout="block"
+                                  rendered="#{sesionBean.esInstructor or sesionBean.esAlumno}">
+
+                        <div class="section-banner">
+                            <span>5. Información de Pago</span>
+                        </div>
+
+                        <div class="payment-channel-box">
+                            <strong>Pago pendiente de registro</strong>
+
+                            <p class="payment-info">
+                                El pago será gestionado por Administración
+                                o Recepción.
+                            </p>
+                        </div>
+
+                    </h:panelGroup>
+
+                    <!-- ====================================== -->
+                    <!-- 6. RESUMEN DE MATRÍCULA                 -->
+                    <!-- ====================================== -->
+
+                    <div class="section-banner">
+                        <span>6. Resumen de Matrícula</span>
+                    </div>
+
+                    <h:panelGroup id="resumenPanel"
+                                  layout="block"
+                                  styleClass="summary-box">
+
+                        <h4 class="summary-title">Resumen financiero</h4>
+
+                        <div class="summary-row">
+                            <span class="text-muted">Paquete:</span>
+                            <strong>#{matriculaBean.nombrePaqueteActual}</strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span class="text-muted">Precio base:</span>
+                            <span>S/ #{matriculaBean.precioBasePaquete}</span>
+                        </div>
+
+                        <h:panelGroup layout="block"
+                                      rendered="#{matriculaBean.descuentoTotalAplicado > 0}">
+
+                            <div class="summary-row summary-discount">
+                                <span>Descuentos aplicados:</span>
+
+                                <strong>
+                                    - S/ #{matriculaBean.descuentoTotalAplicado}
+                                </strong>
+                            </div>
+
+                        </h:panelGroup>
+
+                        <div class="summary-total-row">
+
+                            <div>
+                                <strong class="summary-total-label">
+                                    Total de matrícula
+                                </strong>
+
+                                <span class="text-muted summary-subnote">
+                                    Importe calculado según paquete y descuentos
+                                </span>
+                            </div>
+
+                            <span class="summary-total-amount">
+                                S/ #{matriculaBean.montoCalculado}
+                            </span>
+
+                        </div>
+
+                        <h:commandButton
+                                value="REGISTRAR MATRÍCULA"
+                                action="#{matriculaBean.guardar}"
+                                styleClass="btn btn-primary btn-full btn-submit-matricula"/>
+
+                        <p class="summary-security">
+                            FUTURE DRIVERS - Registro de matrícula
+                        </p>
+
+                    </h:panelGroup>
+
+                </h:panelGroup>
+
+            </h:form>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>

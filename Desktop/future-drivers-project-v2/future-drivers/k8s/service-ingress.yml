@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fd-mysql
+  namespace: future-drivers
+spec:
+  selector:
+    app: fd-mysql
+  ports:
+    - port: 3306
+      targetPort: 3306
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fd-tomcat
+  namespace: future-drivers
+spec:
+  type: LoadBalancer
+  selector:
+    app: fd-tomcat
+  ports:
+    - port: 80
+      targetPort: 8080

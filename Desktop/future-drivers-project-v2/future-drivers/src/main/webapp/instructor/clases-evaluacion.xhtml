@@ -1,0 +1,739 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Mis Clases y Evaluaciones</ui:define>
+
+    <ui:define name="eyebrow">ÁREA ACADÉMICA</ui:define>
+
+    <ui:define name="heading">Mis Clases y Evaluaciones</ui:define>
+
+    <ui:define name="content">
+
+        <div class="clases-page">
+
+            <!-- ================================================= -->
+            <!-- ENCABEZADO -->
+            <!-- ================================================= -->
+
+            <div class="clases-header">
+
+                <div>
+                    <h2>Mis Clases</h2>
+
+                    <p>
+                        Consulta tus clases asignadas,
+                        registra su desarrollo y evalúa el desempeño
+                        de tus alumnos.
+                    </p>
+                </div>
+
+                <div class="clases-header-actions">
+                    <h:form>
+                        <h:commandButton
+                                value="Actualizar agenda"
+                                action="#{instructorClaseBean.cargarClases}"
+                                styleClass="btn btn-primary"/>
+                    </h:form>
+                </div>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- MENSAJES -->
+            <!-- ================================================= -->
+
+            <h:messages
+                    globalOnly="true"
+                    layout="list"
+                    styleClass="messages-list"
+                    infoClass="message-success"
+                    warnClass="message-warning"
+                    errorClass="message-error"/>
+
+            <!-- ================================================= -->
+            <!-- INDICADORES -->
+            <!-- ================================================= -->
+
+            <div class="kpi-grid">
+
+                <div class="card kpi-card">
+                    <span class="kpi-label">Total de clases</span>
+
+                    <span class="kpi-value">
+                        <h:outputText
+                                value="#{instructorClaseBean.totalClases}"/>
+                    </span>
+
+                    <span class="kpi-description">
+                        Clases asignadas
+                    </span>
+                </div>
+
+                <div class="card kpi-card">
+                    <span class="kpi-label">Clases prácticas</span>
+
+                    <span class="kpi-value">
+                        <h:outputText
+                                value="#{instructorClaseBean.clasesPracticas}"/>
+                    </span>
+
+                    <span class="kpi-description">
+                        Sesiones de conducción
+                    </span>
+                </div>
+
+                <div class="card kpi-card">
+                    <span class="kpi-label">Clases teóricas</span>
+
+                    <span class="kpi-value">
+                        <h:outputText
+                                value="#{instructorClaseBean.clasesTeoricas}"/>
+                    </span>
+
+                    <span class="kpi-description">
+                        Formación académica
+                    </span>
+                </div>
+
+                <div class="card kpi-card">
+                    <span class="kpi-label">Por evaluar</span>
+
+                    <span class="kpi-value">
+                        <h:outputText
+                                value="#{instructorClaseBean.clasesPorEvaluar}"/>
+                    </span>
+
+                    <span class="kpi-description">
+                        Clases completadas sin evaluación
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- FILTROS -->
+            <!-- ================================================= -->
+
+            <div class="card filter-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Buscar y filtrar clases</h3>
+
+                        <p>
+                            Combina los filtros para encontrar
+                            una sesión específica.
+                        </p>
+                    </div>
+                </div>
+
+                <h:form>
+
+                    <div class="filter-bar">
+
+                        <div class="form-group filter-search">
+
+                            <h:outputLabel
+                                    for="filtroTexto"
+                                    value="Buscar clase"/>
+
+                            <h:inputText
+                                    id="filtroTexto"
+                                    value="#{instructorClaseBean.filtroTexto}"
+                                    styleClass="form-control"
+                                    maxlength="100"
+                                    placeholder="Alumno, DNI, paquete o placa..."/>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <h:outputLabel
+                                    for="filtroTipo"
+                                    value="Tipo de clase"/>
+
+                            <h:selectOneMenu
+                                    id="filtroTipo"
+                                    value="#{instructorClaseBean.filtroTipo}"
+                                    styleClass="form-control">
+
+                                <f:selectItem
+                                        itemLabel="Todos"
+                                        itemValue=""/>
+
+                                <f:selectItem
+                                        itemLabel="Práctica"
+                                        itemValue="PRACTICA"/>
+
+                                <f:selectItem
+                                        itemLabel="Teórica"
+                                        itemValue="TEORICA"/>
+
+                            </h:selectOneMenu>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <h:outputLabel
+                                    for="filtroEstado"
+                                    value="Estado"/>
+
+                            <h:selectOneMenu
+                                    id="filtroEstado"
+                                    value="#{instructorClaseBean.filtroEstado}"
+                                    styleClass="form-control">
+
+                                <f:selectItem
+                                        itemLabel="Todos"
+                                        itemValue=""/>
+
+                                <f:selectItem
+                                        itemLabel="Programada"
+                                        itemValue="PROGRAMADA"/>
+
+                                <f:selectItem
+                                        itemLabel="En curso"
+                                        itemValue="EN_CURSO"/>
+
+                                <f:selectItem
+                                        itemLabel="Completada"
+                                        itemValue="COMPLETADA"/>
+
+                                <f:selectItem
+                                        itemLabel="Cancelada"
+                                        itemValue="CANCELADA"/>
+
+                                <f:selectItem
+                                        itemLabel="Reprogramada"
+                                        itemValue="REPROGRAMADA"/>
+
+                            </h:selectOneMenu>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <h:outputLabel
+                                    for="filtroCategoria"
+                                    value="Categoría"/>
+
+                            <h:inputText
+                                    id="filtroCategoria"
+                                    value="#{instructorClaseBean.filtroCategoria}"
+                                    styleClass="form-control"
+                                    maxlength="20"
+                                    placeholder="Ej. A-I"/>
+
+                        </div>
+
+                        <div class="filter-actions">
+
+                            <h:commandButton
+                                    value="Buscar"
+                                    action="#{instructorClaseBean.filtrar}"
+                                    styleClass="btn btn-primary"/>
+
+                            <h:commandButton
+                                    value="Limpiar"
+                                    action="#{instructorClaseBean.limpiarFiltros}"
+                                    styleClass="btn btn-secondary"
+                                    immediate="true"/>
+
+                        </div>
+
+                    </div>
+
+                </h:form>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- LISTADO DE CLASES -->
+            <!-- ================================================= -->
+
+            <div class="section-heading classes-list-heading">
+
+                <div>
+                    <h3>Agenda de clases</h3>
+
+                    <p>
+                        Consulta el estado y los detalles
+                        de tus sesiones.
+                    </p>
+                </div>
+
+                <span class="classes-count">
+                    <h:outputText
+                            value="#{instructorClaseBean.clasesFiltradas.size()}"/>
+                    clases encontradas
+                </span>
+
+            </div>
+
+            <h:form id="formClases">
+
+                <h:panelGroup
+                        layout="block"
+                        rendered="#{empty instructorClaseBean.clasesFiltradas}"
+                        styleClass="card empty-state">
+
+                    <div class="empty-state-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+
+                    <h3>No se encontraron clases</h3>
+
+                    <p>
+                        No hay clases que coincidan con los filtros
+                        seleccionados.
+                    </p>
+
+                </h:panelGroup>
+
+                <div class="classes-grid">
+
+                    <ui:repeat
+                            value="#{instructorClaseBean.clasesFiltradas}"
+                            var="c">
+
+                        <div class="card class-card">
+
+                            <!-- CABECERA DE TARJETA -->
+
+                            <div class="class-card-header">
+
+                                <span class="badge
+                                      #{c.tipoClase eq 'PRACTICA'
+                                        ? 'badge-practica'
+                                        : 'badge-teorica'}">
+
+                                    <h:outputText
+                                            value="#{c.tipoClase eq 'PRACTICA'
+                                                ? 'Clase práctica'
+                                                : 'Clase teórica'}"/>
+
+                                </span>
+
+                                <span class="status-badge
+                                      #{c.estado eq 'PROGRAMADA'
+                                        ? 'status-programada'
+                                        : c.estado eq 'EN_CURSO'
+                                            ? 'status-en-curso'
+                                            : c.estado eq 'COMPLETADA'
+                                                ? 'status-completada'
+                                                : 'status-cancelada'}">
+
+                                    <h:outputText
+                                            value="#{c.estado eq 'PROGRAMADA'
+                                                ? 'Programada'
+                                                : c.estado eq 'EN_CURSO'
+                                                    ? 'En curso'
+                                                    : c.estado eq 'COMPLETADA'
+                                                        ? 'Completada'
+                                                        : c.estado eq 'CANCELADA'
+                                                            ? 'Cancelada'
+                                                            : 'Reprogramada'}"/>
+
+                                </span>
+
+                            </div>
+
+                            <!-- INFORMACIÓN DEL ALUMNO -->
+
+                            <div class="class-card-body">
+
+                                <h3 class="class-student-name">
+                                    <h:outputText
+                                            value="#{c.alumnoNombre}"/>
+                                </h3>
+
+                                <div class="class-information">
+
+                                    <div class="class-info-item">
+                                        <span class="info-label">DNI</span>
+
+                                        <strong>
+                                            <h:outputText
+                                                    value="#{c.dniAlumno}"/>
+                                        </strong>
+                                    </div>
+
+                                    <div class="class-info-item">
+                                        <span class="info-label">
+                                            Categoría
+                                        </span>
+
+                                        <strong>
+                                            <h:outputText
+                                                    value="#{c.categoriaLicencia}"/>
+                                        </strong>
+                                    </div>
+
+                                    <div class="class-info-item">
+                                        <span class="info-label">Paquete</span>
+
+                                        <strong>
+                                            <h:outputText
+                                                    value="#{c.nombrePaquete}"/>
+                                        </strong>
+                                    </div>
+
+                                    <div class="class-info-item">
+                                        <span class="info-label">
+                                            Vehículo
+                                        </span>
+
+                                        <strong>
+                                            <h:outputText
+                                                    value="#{c.placaVehiculo}"/>
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="class-schedule">
+
+                                    <div class="schedule-item">
+
+                                        <span class="info-label">
+                                            <i class="far fa-calendar"></i>
+                                            Fecha
+                                        </span>
+
+                                        <strong>
+                                            <h:outputText
+                                                    value="#{c.fechaTexto}"/>
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="schedule-item">
+
+                                        <span class="info-label">
+                                            <i class="far fa-clock"></i>
+                                            Horario
+                                        </span>
+
+                                        <strong>
+                                            <h:outputText
+                                                    value="#{c.horaInicioTexto}"/>
+                                            -
+                                            <h:outputText
+                                                    value="#{c.horaFinTexto}"/>
+                                        </strong>
+
+                                    </div>
+
+                                    <div class="schedule-item">
+
+                                        <span class="info-label">
+                                            Duración
+                                        </span>
+
+                                        <strong>
+                                            <h:outputText
+                                                    value="#{c.duracionMinutos}"/>
+                                            min
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- CALIFICACIÓN -->
+
+                                <h:panelGroup
+                                        layout="block"
+                                        rendered="#{c.completada}"
+                                        styleClass="class-evaluation-summary">
+
+                                    <span class="info-label">
+                                        Calificación
+                                    </span>
+
+                                    <h:panelGroup
+                                            layout="block"
+                                            rendered="#{not empty c.calificacion}">
+
+                                        <strong class="class-grade">
+                                            <h:outputText
+                                                    value="#{c.calificacion}">
+                                                <f:convertNumber
+                                                        minFractionDigits="2"
+                                                        maxFractionDigits="2"/>
+                                            </h:outputText>
+                                            / 20
+                                        </strong>
+
+                                    </h:panelGroup>
+
+                                    <h:panelGroup
+                                            layout="block"
+                                            rendered="#{empty c.calificacion}">
+
+                                        <span class="evaluation-pending">
+                                            Pendiente de evaluación
+                                        </span>
+
+                                    </h:panelGroup>
+
+                                </h:panelGroup>
+
+                            </div>
+
+                            <!-- ACCIONES -->
+
+                            <div class="class-card-actions">
+
+                                <h:panelGroup
+                                        rendered="#{c.programada}">
+
+                                    <h:commandButton
+                                            value="Iniciar clase"
+                                            action="#{instructorClaseBean.prepararInicio(c)}"
+                                            styleClass="btn btn-primary btn-block"/>
+
+                                </h:panelGroup>
+
+                                <h:panelGroup
+                                        rendered="#{c.enCurso}">
+
+                                    <h:commandButton
+                                            value="Completar clase"
+                                            action="#{instructorClaseBean.completarClase(c)}"
+                                            styleClass="btn btn-success btn-block"
+                                            onclick="return confirm('¿Deseas marcar esta clase como completada?');"/>
+
+                                </h:panelGroup>
+
+                                <h:panelGroup
+                                        rendered="#{c.completada}">
+
+                                    <h:commandButton
+                                            value="#{empty c.calificacion
+                                                ? 'Registrar evaluación'
+                                                : 'Editar evaluación'}"
+                                            action="#{instructorClaseBean.prepararEvaluacion(c)}"
+                                            styleClass="btn btn-primary btn-block"/>
+
+                                </h:panelGroup>
+
+                            </div>
+
+                        </div>
+
+                    </ui:repeat>
+
+                </div>
+
+                <!-- ================================================= -->
+                <!-- PANEL DE VALIDACIÓN DEL PIN -->
+                <!-- ================================================= -->
+
+                <h:panelGroup
+                        id="panelPin"
+                        layout="block"
+                        rendered="#{not empty instructorClaseBean.idClaseSeleccionada}"
+                        styleClass="card pin-panel">
+
+                    <div class="section-heading">
+                        <div>
+                            <h3>Validar inicio de clase</h3>
+
+                            <p>
+                                Ingresa el PIN de cuatro dígitos
+                                para iniciar la sesión.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="pin-form">
+
+                        <div class="form-group">
+
+                            <h:outputLabel
+                                    for="pinIngresado"
+                                    value="PIN de validación"/>
+
+                            <h:inputText
+                                    id="pinIngresado"
+                                    value="#{instructorClaseBean.pinIngresado}"
+                                    styleClass="form-control pin-input"
+                                    maxlength="4"
+                                    required="true"
+                                    requiredMessage="Ingresa el PIN de validación."/>
+
+                        </div>
+
+                        <div class="pin-actions">
+
+                            <h:commandButton
+                                    value="Confirmar e iniciar"
+                                    action="#{instructorClaseBean.iniciarClase}"
+                                    styleClass="btn btn-primary"/>
+
+                            <h:commandButton
+                                    value="Cancelar"
+                                    action="#{instructorClaseBean.cancelarInicio}"
+                                    immediate="true"
+                                    styleClass="btn btn-secondary"/>
+
+                        </div>
+
+                    </div>
+
+                </h:panelGroup>
+
+                <!-- ================================================= -->
+                <!-- PANEL DE EVALUACIÓN -->
+                <!-- ================================================= -->
+
+                <h:panelGroup
+                        id="panelEvaluacion"
+                        layout="block"
+                        rendered="#{not empty instructorClaseBean.idClaseEvaluacion}"
+                        styleClass="card evaluation-panel">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <h3>Evaluación de clase</h3>
+
+                            <p>
+                                Registra o modifica los puntajes
+                                del desempeño del alumno.
+                            </p>
+                        </div>
+
+                        <span class="badge badge-evaluacion">
+                            Evaluación académica
+                        </span>
+
+                    </div>
+
+                    <div class="evaluation-grid">
+
+                        <!-- ESTACIONAMIENTO -->
+
+                        <div class="form-group">
+
+                            <h:outputLabel
+                                    for="puntajeEstacionamiento"
+                                    value="Estacionamiento (0 - 20)"/>
+
+                            <h:inputText
+                                    id="puntajeEstacionamiento"
+                                    value="#{instructorClaseBean.puntajeEstacionamiento}"
+                                    styleClass="form-control"
+                                    required="true"
+                                    requiredMessage="Ingresa el puntaje de estacionamiento.">
+                                <f:convertNumber integerOnly="true"/>
+                            </h:inputText>
+
+                        </div>
+
+                        <!-- TRÁFICO -->
+
+                        <div class="form-group">
+
+                            <h:outputLabel
+                                    for="puntajeTrafico"
+                                    value="Conducción en tráfico (0 - 20)"/>
+
+                            <h:inputText
+                                    id="puntajeTrafico"
+                                    value="#{instructorClaseBean.puntajeTrafico}"
+                                    styleClass="form-control"
+                                    required="true"
+                                    requiredMessage="Ingresa el puntaje de tráfico.">
+                                <f:convertNumber integerOnly="true"/>
+                            </h:inputText>
+
+                        </div>
+
+                        <!-- SEÑALES -->
+
+                        <div class="form-group">
+
+                            <h:outputLabel
+                                    for="puntajeSenales"
+                                    value="Señales de tránsito (0 - 20)"/>
+
+                            <h:inputText
+                                    id="puntajeSenales"
+                                    value="#{instructorClaseBean.puntajeSenales}"
+                                    styleClass="form-control"
+                                    required="true"
+                                    requiredMessage="Ingresa el puntaje de señales.">
+                                <f:convertNumber integerOnly="true"/>
+                            </h:inputText>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PROMEDIO -->
+
+                    <div class="evaluation-average">
+
+                        <span class="info-label">
+                            Promedio calculado
+                        </span>
+
+                        <strong class="average-value">
+
+                            <h:outputText
+                                    value="#{instructorClaseBean.promedioEvaluacion}">
+                                <f:convertNumber
+                                        minFractionDigits="2"
+                                        maxFractionDigits="2"/>
+                            </h:outputText>
+
+                            / 20
+
+                        </strong>
+
+                    </div>
+
+                    <!-- OBSERVACIONES -->
+
+                    <div class="form-group evaluation-observations">
+
+                        <h:outputLabel
+                                for="observacionesEvaluacion"
+                                value="Observaciones pedagógicas"/>
+
+                        <h:inputTextarea
+                                id="observacionesEvaluacion"
+                                value="#{instructorClaseBean.observacionesEvaluacion}"
+                                styleClass="form-control"
+                                rows="5"
+                                maxlength="5000"
+                                counter="contadorObservaciones"
+                                placeholder="Describe el desempeño del alumno, sus fortalezas y los aspectos que necesita mejorar."/>
+
+                    </div>
+
+                    <div class="evaluation-actions">
+
+                        <h:commandButton
+                                value="Guardar evaluación"
+                                action="#{instructorClaseBean.guardarEvaluacion}"
+                                styleClass="btn btn-primary"
+                                onclick="return confirm('¿Deseas guardar esta evaluación?');"/>
+
+                    </div>
+
+                </h:panelGroup>
+
+            </h:form>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>

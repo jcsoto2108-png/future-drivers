@@ -1,0 +1,77 @@
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+    <ui:define name="title">Pagos y Caja</ui:define>
+    <ui:define name="eyebrow">FINANZAS Y COMPROBANTES</ui:define>
+    <ui:define name="heading">Gestión de Caja y Estado de Cuenta</ui:define>
+    <ui:define name="content">
+        <h:messages globalOnly="true" style="color:#C2410C;margin-bottom:1rem;font-size:0.88rem;" />
+        <ui:fragment rendered="#{not sesionBean.esAlumno}">
+            <div class="fd-card" style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                    <div style="font-size:0.84rem;color:#64748B;">Recaudación acumulada hoy (Cierre parcial de caja)</div>
+                    <div style="font-size:1.75rem;font-weight:800;color:#0B2545;margin-top:0.25rem;">S/ #{pagosBean.cajaDia}</div>
+                </div>
+                <span class="fd-badge-role">Caja activa</span>
+            </div>
+            <div class="fd-card">
+                <h3 style="font-size:1.1rem;margin-bottom:0.35rem;">Registrar abono o pago de matrícula</h3>
+                <h:form style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+                    <div>
+                        <h:outputLabel value="Matrícula / Alumno" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;" />
+                        <h:selectOneMenu value="#{pagosBean.idMatriculaSeleccionada}" style="width:100%;padding:0.6rem;border:1px solid #E2E8F0;border-radius:8px;">
+                            <f:selectItems value="#{pagosBean.cuentas}" var="c" itemLabel="##{c.idMatricula} - #{c.alumnoNombre} (Saldo: S/ #{c.saldoPendiente})" itemValue="#{c.idMatricula}" />
+                        </h:selectOneMenu>
+                    </div>
+                    <div><h:outputLabel value="Monto a cobrar (S/)" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;" /><h:inputText value="#{pagosBean.montoPago}" required="true" style="width:100%;padding:0.6rem;border:1px solid #E2E8F0;border-radius:8px;" /></div>
+                    <div>
+                        <h:outputLabel value="Método de pago" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;" />
+                        <h:selectOneMenu value="#{pagosBean.metodoPago}" style="width:100%;padding:0.6rem;border:1px solid #E2E8F0;border-radius:8px;">
+                            <f:selectItem itemLabel="Efectivo" itemValue="EFECTIVO" />
+                            <f:selectItem itemLabel="Yape / Plin" itemValue="YAPE_PLIN" />
+                            <f:selectItem itemLabel="Tarjeta" itemValue="TARJETA" />
+                            <f:selectItem itemLabel="Transferencia" itemValue="TRANSFERENCIA" />
+                        </h:selectOneMenu>
+                    </div>
+                    <div>
+                        <h:outputLabel value="Tipo de comprobante" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;" />
+                        <h:selectOneMenu value="#{pagosBean.tipoComprobante}" style="width:100%;padding:0.6rem;border:1px solid #E2E8F0;border-radius:8px;">
+                            <f:selectItem itemLabel="Boleta" itemValue="BOLETA" />
+                            <f:selectItem itemLabel="Factura" itemValue="FACTURA" />
+                            <f:ajax listener="#{pagosBean.prepararComprobanteSugerido}" render="numComprobante" />
+                        </h:selectOneMenu>
+                    </div>
+                    <div><h:outputLabel value="N° de comprobante" style="display:block;font-size:0.84rem;font-weight:600;margin-bottom:0.3rem;" /><h:inputText id="numComprobante" value="#{pagosBean.numeroComprobante}" required="true" style="width:100%;padding:0.6rem;border:1px solid #E2E8F0;border-radius:8px;" /></div>
+                    <div style="display:flex;align-items:flex-end;">
+                        <h:commandButton value="Registrar Pago" action="#{pagosBean.registrarPago}" style="background:#F97316;color:#FFFFFF;border:none;padding:0.65rem 1.25rem;border-radius:8px;font-weight:700;cursor:pointer;width:100%;" />
+                    </div>
+                </h:form>
+            </div>
+        </ui:fragment>
+        <div class="fd-card">
+            <h3 style="font-size:1.1rem;margin-bottom:0.75rem;">Estado de cuenta de matrículas</h3>
+            <h:dataTable value="#{pagosBean.cuentas}" var="c" style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+                <h:column><f:facet name="header">Matrícula</f:facet>##{c.idMatricula}</h:column>
+                <h:column><f:facet name="header">Alumno</f:facet>#{c.alumnoNombre}</h:column>
+                <h:column><f:facet name="header">Paquete</f:facet>#{c.paqueteNombre}</h:column>
+                <h:column><f:facet name="header">Total</f:facet>S/ #{c.montoFinal}</h:column>
+                <h:column><f:facet name="header">Pagado</f:facet>S/ #{c.totalPagado}</h:column>
+                <h:column><f:facet name="header">Saldo</f:facet>S/ #{c.saldoPendiente}</h:column>
+                <h:column><f:facet name="header">Estado</f:facet>#{c.estadoMatricula}</h:column>
+            </h:dataTable>
+        </div>
+        <div class="fd-card">
+            <h3 style="font-size:1.1rem;margin-bottom:0.75rem;">Comprobantes emitidos</h3>
+            <h:dataTable value="#{pagosBean.historialPagos}" var="p" style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+                <h:column><f:facet name="header">Comprobante</f:facet>#{p.numeroComprobante}</h:column>
+                <h:column><f:facet name="header">Tipo</f:facet>#{p.tipoComprobante}</h:column>
+                <h:column><f:facet name="header">Alumno</f:facet>#{p.alumnoNombre}</h:column>
+                <h:column><f:facet name="header">Método</f:facet>#{p.metodoPago}</h:column>
+                <h:column><f:facet name="header">Monto</f:facet>S/ #{p.monto}</h:column>
+                <h:column><f:facet name="header">Fecha</f:facet>#{p.fechaPago}</h:column>
+            </h:dataTable>
+        </div>
+    </ui:define>
+</ui:composition>

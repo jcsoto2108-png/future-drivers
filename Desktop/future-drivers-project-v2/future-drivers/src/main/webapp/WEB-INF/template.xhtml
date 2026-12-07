@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets">
+
+<h:head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        Future Drivers -
+        <ui:insert name="title">Panel de Control</ui:insert>
+    </title>
+
+    <h:outputStylesheet library="css"
+                        name="future-drivers.css" />
+</h:head>
+
+<h:body>
+
+    <div class="fd-layout">
+
+        <!-- =====================================
+             BARRA LATERAL
+             ===================================== -->
+
+        <aside class="fd-sidebar">
+
+            <!-- LOGOTIPO -->
+            <div class="fd-brand">
+
+                <div class="fd-brand-badge">FD</div>
+
+                <div class="fd-brand-text">
+                    <strong>FUTURE</strong>
+                    <span>DRIVERS</span>
+                </div>
+
+            </div>
+
+            <div class="fd-menu-label">
+                MENÚ PRINCIPAL
+            </div>
+
+            <!-- MENÚ SEGÚN ROL -->
+            <ul class="fd-nav-list">
+
+                <!-- DASHBOARD: ADMINISTRADOR -->
+                <ui:fragment rendered="#{sesionBean.esAdmin}">
+                    <li>
+                        <h:link outcome="/administrador/dashboard.xhtml"
+                                styleClass="fd-nav-link">
+                            Dashboard
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- DASHBOARD: INSTRUCTOR -->
+                <ui:fragment rendered="#{sesionBean.esInstructor}">
+                    <li>
+                        <h:link outcome="/instructor/instructor.xhtml"
+                                styleClass="fd-nav-link">
+                            Dashboard
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- DASHBOARD: RECEPCIONISTA -->
+                <ui:fragment rendered="#{sesionBean.esRecepcionista}">
+                    <li>
+                        <h:link outcome="/recepcionista/dashboard.xhtml"
+                                styleClass="fd-nav-link">
+                            Dashboard
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- DASHBOARD: ALUMNO -->
+                <ui:fragment rendered="#{sesionBean.esAlumno}">
+                    <li>
+                        <h:link outcome="/alumno/dashboard.xhtml"
+                                styleClass="fd-nav-link">
+                            Dashboard
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- REGISTRAR MATRÍCULA -->
+                <ui:fragment rendered="#{sesionBean.esAdmin or sesionBean.esInstructor or sesionBean.esRecepcionista}">
+                    <li>
+                        <h:link outcome="/administrador/registrar-matriculas.xhtml"
+                                styleClass="fd-nav-link">
+                            Registrar Matrícula
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- PAQUETES Y OFERTAS: ADMINISTRADOR -->
+                <ui:fragment rendered="#{sesionBean.esAdmin}">
+                    <li>
+                        <h:link outcome="/administrador/registrar-paquetes-ofertas.xhtml"
+                                styleClass="fd-nav-link">
+                            Registrar Paquetes y Ofertas
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- VEHÍCULOS: ADMINISTRADOR -->
+                <ui:fragment rendered="#{sesionBean.esAdmin}">
+                    <li>
+                        <h:link outcome="/administrador/vehiculos.xhtml"
+                                styleClass="fd-nav-link">
+                            Registrar Vehículos
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- PAGOS: ADMINISTRADOR -->
+                <ui:fragment rendered="#{sesionBean.esAdmin}">
+                    <li>
+                        <h:link outcome="/administrador/pagos.xhtml"
+                                styleClass="fd-nav-link">
+                            Pagos
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- REGISTRAR INSTRUCTOR: ADMINISTRADOR -->
+                <ui:fragment rendered="#{sesionBean.esAdmin}">
+                    <li>
+                        <h:link outcome="/administrador/registrar-instructores.xhtml"
+                                styleClass="fd-nav-link">
+                            Registrar Instructor
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- REGISTRAR RECEPCIONISTA: ADMINISTRADOR -->
+                <ui:fragment rendered="#{sesionBean.esAdmin}">
+                    <li>
+                        <h:link outcome="/administrador/registrar-recepcionista.xhtml"
+                                styleClass="fd-nav-link">
+                            Registrar Recepcionista
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- =====================================
+                     MENÚ DEL INSTRUCTOR
+                     ===================================== -->
+
+                <!-- HORARIOS: INSTRUCTOR -->
+                <ui:fragment rendered="#{sesionBean.esInstructor}">
+                    <li>
+                        <h:link outcome="/instructor/horarios.xhtml"
+                                styleClass="fd-nav-link">
+                            Mis horarios
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- DISPONIBILIDAD: INSTRUCTOR -->
+                <ui:fragment rendered="#{sesionBean.esInstructor}">
+                    <li>
+                        <h:link outcome="/instructor/disponibilidad.xhtml"
+                                styleClass="fd-nav-link">
+                            Mi disponibilidad
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- ALUMNOS: INSTRUCTOR -->
+                <ui:fragment rendered="#{sesionBean.esInstructor}">
+                    <li>
+                        <h:link outcome="/instructor/alumnos.xhtml"
+                                styleClass="fd-nav-link">
+                            Mis Alumnos
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- CLASES Y EVALUACIONES: INSTRUCTOR -->
+                <ui:fragment rendered="#{sesionBean.esInstructor}">
+                    <li>
+                        <h:link outcome="/instructor/clases-evaluacion.xhtml"
+                                styleClass="fd-nav-link">
+                            Mis Clases y Evaluaciones
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- =====================================
+                     MENÚ DEL ALUMNO
+                     ===================================== -->
+
+                <!-- HORARIOS: ALUMNO -->
+                <ui:fragment rendered="#{sesionBean.esAlumno}">
+                    <li>
+                        <h:link outcome="/alumno/horario.xhtml"
+                                styleClass="fd-nav-link">
+                            Mis horarios
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+                <!-- SIMULACRO: ALUMNO -->
+                <ui:fragment rendered="#{sesionBean.esAlumno}">
+                    <li>
+                        <h:link outcome="/alumno/simulacro.xhtml"
+                                styleClass="fd-nav-link">
+                            Simulacro
+                        </h:link>
+                    </li>
+                </ui:fragment>
+
+            </ul>
+
+        </aside>
+
+        <!-- =====================================
+             CONTENIDO PRINCIPAL
+             ===================================== -->
+
+        <main class="fd-main">
+
+            <!-- ENCABEZADO -->
+            <header class="fd-topbar">
+
+                <div>
+
+                    <div class="fd-eyebrow">
+                        <ui:insert name="eyebrow">
+                            PANEL DE CONTROL
+                        </ui:insert>
+                    </div>
+
+                    <h1 class="fd-page-title">
+                        <ui:insert name="heading">
+                            Resumen general
+                        </ui:insert>
+                    </h1>
+
+                </div>
+
+                <!-- INFORMACIÓN DEL USUARIO -->
+                <div class="fd-user-box">
+
+                    <div class="fd-avatar">
+                        #{sesionBean.inicialUsuario}
+                    </div>
+
+                    <div class="fd-user-info">
+
+                        <strong>
+                            #{sesionBean.nombreCompleto}
+                        </strong>
+
+                        <span>
+                            #{sesionBean.rolEtiqueta}
+                        </span>
+
+                    </div>
+
+                    <!-- CERRAR SESIÓN -->
+                    <h:form>
+
+                        <h:commandButton
+                            value="Cerrar sesión"
+                            action="#{sesionBean.cerrarSesion}"
+                            styleClass="fd-btn-logout" />
+
+                    </h:form>
+
+                </div>
+
+            </header>
+
+            <!-- CONTENIDO DE CADA PÁGINA -->
+            <ui:insert name="content" />
+
+        </main>
+
+    </div>
+
+</h:body>
+</html>

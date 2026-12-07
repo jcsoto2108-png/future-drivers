@@ -1,0 +1,199 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Mis Horarios</ui:define>
+    <ui:define name="eyebrow">ÁREA ACADÉMICA</ui:define>
+    <ui:define name="heading">Mis Horarios</ui:define>
+
+    <ui:define name="content">
+
+        <h:form id="formMisHorarios">
+
+            <h:messages globalOnly="true" styleClass="alert" />
+
+            <!-- Resumen KPI de sesiones del instructor -->
+            <div class="kpi-grid">
+
+                <div class="card">
+                    <span class="kpi-label">Sesiones Programadas</span>
+                    <strong class="kpi-value">
+                        #{instructorHorarioBean.totalSesiones}
+                    </strong>
+                </div>
+
+                <div class="card">
+                    <span class="badge badge-practica">Clases Prácticas</span>
+                    <strong class="kpi-value">
+                        #{instructorHorarioBean.totalPracticas}
+                    </strong>
+                </div>
+
+                <div class="card">
+                    <span class="badge badge-teorica">Clases Teóricas</span>
+                    <strong class="kpi-value">
+                        #{instructorHorarioBean.totalTeoricas}
+                    </strong>
+                </div>
+
+                <div class="card">
+                    <span class="kpi-label">Completadas</span>
+                    <strong class="kpi-value">
+                        #{instructorHorarioBean.totalCompletadas}
+                    </strong>
+                </div>
+
+            </div>
+
+            <!-- Filtros por modalidad y búsqueda por alumno -->
+            <div class="card filter-bar">
+
+                <div class="form-group">
+
+                    <h:outputLabel for="filtroModalidad"
+                                   value="Tipo de clase" />
+
+                    <h:selectOneMenu id="filtroModalidad"
+                                     value="#{instructorHorarioBean.filtroModalidad}">
+
+                        <f:selectItem itemValue="TODAS"
+                                      itemLabel="Todas (Práctica y Teórica)" />
+
+                        <f:selectItem itemValue="PRACTICA"
+                                      itemLabel="Clase Práctica" />
+
+                        <f:selectItem itemValue="TEORICA"
+                                      itemLabel="Clase Teórica" />
+
+                    </h:selectOneMenu>
+
+                </div>
+
+                <div class="form-group">
+
+                    <h:outputLabel for="filtroAlumno"
+                                   value="Buscar alumno" />
+
+                    <h:inputText id="filtroAlumno"
+                                 value="#{instructorHorarioBean.busquedaAlumno}" />
+
+                </div>
+
+                <div class="form-group">
+
+                    <h:commandButton value="Buscar"
+                                     action="#{instructorHorarioBean.filtrar}"
+                                     styleClass="btn btn-primary" />
+
+                    <h:commandButton value="Limpiar"
+                                     action="#{instructorHorarioBean.limpiarFiltros}"
+                                     styleClass="btn btn-secondary" />
+
+                </div>
+
+            </div>
+
+            <!-- Listado de horarios -->
+            <h:panelGroup id="listaHorarios" layout="block">
+
+                <ui:repeat value="#{instructorHorarioBean.horarios}" var="h">
+
+                    <div class="card schedule-row">
+
+                        <!-- Rango horario -->
+                        <div class="schedule-time">
+
+                            <strong>
+                                #{h.horaInicio} - #{h.horaFin}
+                            </strong>
+
+                            <span>#{h.diaSemana}</span>
+
+                        </div>
+
+                        <!-- Nombre del alumno y categoría -->
+                        <div class="schedule-student">
+
+                            <h3>#{h.nombreAlumno}</h3>
+
+                            <p>
+                                Categoría #{h.categoriaLicencia}
+                            </p>
+
+                            <p>
+                                #{h.nombrePaquete}
+                            </p>
+
+                        </div>
+
+                        <!-- Modalidad de clase -->
+                        <div class="schedule-modality">
+
+                            <h:panelGroup rendered="#{h.modalidad eq 'PRACTICA'}"
+                                          layout="block">
+
+                                <span class="badge badge-practica">
+                                    Clase Práctica
+                                </span>
+
+                                <small>
+                                    Vehículo:
+                                    #{not empty h.placaVehiculo
+                                      ? h.placaVehiculo
+                                      : 'Sin vehículo asignado'}
+                                </small>
+
+                            </h:panelGroup>
+
+                            <h:panelGroup rendered="#{h.modalidad eq 'TEORICA'}"
+                                          layout="block">
+
+                                <span class="badge badge-teorica">
+                                    Clase Teórica
+                                </span>
+
+                            </h:panelGroup>
+
+                        </div>
+
+                        <!-- Estado de la clase -->
+                        <div class="schedule-actions">
+
+                            <span class="status-badge">
+                                #{h.estadoEtiqueta}
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </ui:repeat>
+
+                <!-- Mensaje cuando no hay horarios -->
+                <h:panelGroup rendered="#{empty instructorHorarioBean.horarios}"
+                              layout="block">
+
+                    <div class="card">
+
+                        <h3>No tienes clases programadas</h3>
+
+                        <p>
+                            Cuando el administrador te asigne clases,
+                            aparecerán aquí tus horarios, alumnos y
+                            actividades académicas.
+                        </p>
+
+                    </div>
+
+                </h:panelGroup>
+
+            </h:panelGroup>
+
+        </h:form>
+
+    </ui:define>
+
+</ui:composition>

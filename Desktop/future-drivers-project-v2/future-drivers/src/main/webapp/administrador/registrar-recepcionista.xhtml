@@ -1,0 +1,451 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Registrar Recepcionista</ui:define>
+    <ui:define name="eyebrow">GESTIÓN DE PERSONAL</ui:define>
+
+    <ui:define name="content">
+
+        <ui:fragment rendered="#{sesionBean.esAdmin}">
+
+            <div class="recepcionista-registro">
+
+                <div class="recepcionista-header">
+                    <div>
+                        <h2>Registro de Recepcionista</h2>
+                        <p>Complete la información personal, laboral y administrativa del nuevo colaborador.</p>
+                    </div>
+                    <span class="recepcionista-badge">NUEVO PERSONAL</span>
+                </div>
+
+                <h:form id="formRecepcionista">
+
+                    <h:messages id="mensajes"
+                                globalOnly="true"
+                                styleClass="fd-messages"
+                                errorClass="fd-message-error"
+                                infoClass="fd-message-success"
+                                warnClass="fd-message-warning"/>
+
+                    <!-- 1. DATOS PERSONALES -->
+                    <section class="recepcionista-seccion">
+                        <h3>1. Datos personales</h3>
+
+                        <div class="recepcionista-grid">
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="tipoDocumento">Tipo de documento *</h:outputLabel>
+                                <h:selectOneMenu id="tipoDocumento"
+                                                 value="#{recepcionistaBean.tipoDocumento}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione el tipo de documento.">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="DNI" itemValue="DNI"/>
+                                    <f:selectItem itemLabel="Carné de extranjería" itemValue="CE"/>
+                                    <f:selectItem itemLabel="Pasaporte" itemValue="PASAPORTE"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="dni">Número de documento *</h:outputLabel>
+                                <h:inputText id="dni"
+                                             value="#{recepcionistaBean.dni}"
+                                             required="true"
+                                             requiredMessage="Ingrese el número de documento."
+                                             maxlength="20"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="nombres">Nombres *</h:outputLabel>
+                                <h:inputText id="nombres"
+                                             value="#{recepcionistaBean.nombres}"
+                                             required="true"
+                                             requiredMessage="Ingrese los nombres."
+                                             maxlength="100"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="apellidos">Apellidos *</h:outputLabel>
+                                <h:inputText id="apellidos"
+                                             value="#{recepcionistaBean.apellidos}"
+                                             required="true"
+                                             requiredMessage="Ingrese los apellidos."
+                                             maxlength="100"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="fechaNacimiento">Fecha de nacimiento</h:outputLabel>
+                                <h:inputText id="fechaNacimiento"
+                                             type="date"
+                                             value="#{recepcionistaBean.fechaNacimiento}"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="genero">Género</h:outputLabel>
+                                <h:selectOneMenu id="genero" value="#{recepcionistaBean.genero}">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""/>
+                                    <f:selectItem itemLabel="Masculino" itemValue="Masculino"/>
+                                    <f:selectItem itemLabel="Femenino" itemValue="Femenino"/>
+                                    <f:selectItem itemLabel="Otro" itemValue="Otro"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="estadoCivil">Estado civil</h:outputLabel>
+                                <h:selectOneMenu id="estadoCivil" value="#{recepcionistaBean.estadoCivil}">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""/>
+                                    <f:selectItem itemLabel="Soltero(a)" itemValue="Soltero"/>
+                                    <f:selectItem itemLabel="Casado(a)" itemValue="Casado"/>
+                                    <f:selectItem itemLabel="Conviviente" itemValue="Conviviente"/>
+                                    <f:selectItem itemLabel="Divorciado(a)" itemValue="Divorciado"/>
+                                    <f:selectItem itemLabel="Viudo(a)" itemValue="Viudo"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="telefono">Teléfono *</h:outputLabel>
+                                <h:inputText id="telefono"
+                                             value="#{recepcionistaBean.telefono}"
+                                             required="true"
+                                             maxlength="20"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="email">Correo electrónico *</h:outputLabel>
+                                <h:inputText id="email"
+                                             value="#{recepcionistaBean.email}"
+                                             required="true"
+                                             requiredMessage="Ingrese el correo electrónico."
+                                             maxlength="150">
+                                    <f:validateRegex pattern="^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"/>
+                                </h:inputText>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="password">Contraseña *</h:outputLabel>
+                                <h:inputSecret id="password"
+                                               value="#{recepcionistaBean.password}"
+                                               required="true"
+                                               requiredMessage="Ingrese una contraseña."
+                                               redisplay="true">
+                                    <f:validateLength minimum="8" maximum="100"/>
+                                </h:inputSecret>
+                                <small>Mínimo 8 caracteres.</small>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- 2. DIRECCIÓN -->
+                    <section class="recepcionista-seccion">
+                        <h3>2. Dirección y ubicación</h3>
+
+                        <div class="recepcionista-grid">
+
+                            <div class="recepcionista-campo campo-completo">
+                                <h:outputLabel for="direccion">Dirección</h:outputLabel>
+                                <h:inputText id="direccion"
+                                             value="#{recepcionistaBean.direccion}"
+                                             maxlength="250"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="departamento">Departamento</h:outputLabel>
+                                <h:inputText id="departamento"
+                                             value="#{recepcionistaBean.departamento}"
+                                             maxlength="100"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="provincia">Provincia</h:outputLabel>
+                                <h:inputText id="provincia"
+                                             value="#{recepcionistaBean.provincia}"
+                                             maxlength="100"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="distrito">Distrito</h:outputLabel>
+                                <h:inputText id="distrito"
+                                             value="#{recepcionistaBean.distrito}"
+                                             maxlength="100"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- 3. CONTACTO DE EMERGENCIA -->
+                    <section class="recepcionista-seccion">
+                        <h3>3. Contacto de emergencia</h3>
+
+                        <div class="recepcionista-grid">
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="contactoEmergencia">Nombre del contacto</h:outputLabel>
+                                <h:inputText id="contactoEmergencia"
+                                             value="#{recepcionistaBean.contactoEmergencia}"
+                                             maxlength="150"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="telefonoEmergencia">Teléfono de emergencia</h:outputLabel>
+                                <h:inputText id="telefonoEmergencia"
+                                             value="#{recepcionistaBean.telefonoEmergencia}"
+                                             maxlength="20"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- 4. FORMACIÓN ACADÉMICA -->
+                    <section class="recepcionista-seccion">
+                        <h3>4. Formación académica</h3>
+
+                        <div class="recepcionista-grid">
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="nivelEstudios">Nivel de estudios</h:outputLabel>
+                                <h:selectOneMenu id="nivelEstudios"
+                                                 value="#{recepcionistaBean.nivelEstudios}">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""/>
+                                    <f:selectItem itemLabel="Secundaria" itemValue="Secundaria"/>
+                                    <f:selectItem itemLabel="Técnico" itemValue="Técnico"/>
+                                    <f:selectItem itemLabel="Universitario" itemValue="Universitario"/>
+                                    <f:selectItem itemLabel="Posgrado" itemValue="Posgrado"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="especialidad">Especialidad o carrera</h:outputLabel>
+                                <h:inputText id="especialidad"
+                                             value="#{recepcionistaBean.especialidad}"
+                                             maxlength="150"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="institucionEgreso">Institución de egreso</h:outputLabel>
+                                <h:inputText id="institucionEgreso"
+                                             value="#{recepcionistaBean.institucionEgreso}"
+                                             maxlength="200"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="experienciaAnios">Experiencia laboral (años)</h:outputLabel>
+                                <h:inputText id="experienciaAnios"
+                                             value="#{recepcionistaBean.experienciaAnios}"
+                                             required="true">
+                                    <f:validateLongRange minimum="0" maximum="60"/>
+                                </h:inputText>
+                            </div>
+
+                            <div class="recepcionista-campo campo-completo">
+                                <h:outputLabel for="herramientasSistemas">Herramientas y sistemas que domina</h:outputLabel>
+                                <h:inputTextarea id="herramientasSistemas"
+                                                 value="#{recepcionistaBean.herramientasSistemas}"
+                                                 rows="3"
+                                                 maxlength="1000"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- 5. DATOS LABORALES -->
+                    <section class="recepcionista-seccion">
+                        <h3>5. Datos laborales</h3>
+
+                        <div class="recepcionista-grid">
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="codigoFicha">Código de ficha</h:outputLabel>
+                                <h:inputText id="codigoFicha"
+                                             value="#{recepcionistaBean.codigoFicha}"
+                                             maxlength="30"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="fechaIngreso">Fecha de ingreso</h:outputLabel>
+                                <h:inputText id="fechaIngreso"
+                                             type="date"
+                                             value="#{recepcionistaBean.fechaIngreso}"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="area">Área *</h:outputLabel>
+                                <h:selectOneMenu id="area"
+                                                 value="#{recepcionistaBean.area}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione el área.">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Recepción" itemValue="RECEPCION"/>
+                                    <f:selectItem itemLabel="Matrículas" itemValue="MATRICULAS"/>
+                                    <f:selectItem itemLabel="Caja" itemValue="CAJA"/>
+                                    <f:selectItem itemLabel="Atención al cliente" itemValue="ATENCION"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="turno">Turno *</h:outputLabel>
+                                <h:selectOneMenu id="turno"
+                                                 value="#{recepcionistaBean.turno}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione el turno.">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Mañana" itemValue="MANANA"/>
+                                    <f:selectItem itemLabel="Tarde" itemValue="TARDE"/>
+                                    <f:selectItem itemLabel="Noche" itemValue="NOCHE"/>
+                                    <f:selectItem itemLabel="Completo" itemValue="COMPLETO"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="modalidadContrato">Modalidad de contrato</h:outputLabel>
+                                <h:selectOneMenu id="modalidadContrato"
+                                                 value="#{recepcionistaBean.modalidadContrato}">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""/>
+                                    <f:selectItem itemLabel="Tiempo completo" itemValue="Tiempo completo"/>
+                                    <f:selectItem itemLabel="Medio tiempo" itemValue="Medio tiempo"/>
+                                    <f:selectItem itemLabel="Temporal" itemValue="Temporal"/>
+                                    <f:selectItem itemLabel="Prácticas" itemValue="Prácticas"/>
+                                    <f:selectItem itemLabel="Locación de servicios" itemValue="Locación de servicios"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo campo-completo">
+                                <h:outputLabel for="funciones">Funciones y responsabilidades *</h:outputLabel>
+                                <h:inputTextarea id="funciones"
+                                                 value="#{recepcionistaBean.funciones}"
+                                                 rows="4"
+                                                 required="true"
+                                                 requiredMessage="Ingrese las funciones del recepcionista."
+                                                 maxlength="2000"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- 6. INFORMACIÓN BANCARIA -->
+                    <section class="recepcionista-seccion">
+                        <h3>6. Información bancaria</h3>
+
+                        <div class="recepcionista-grid">
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="banco">Banco</h:outputLabel>
+                                <h:selectOneMenu id="banco" value="#{recepcionistaBean.banco}">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""/>
+                                    <f:selectItem itemLabel="Banco de la Nación" itemValue="Banco de la Nación"/>
+                                    <f:selectItem itemLabel="BCP" itemValue="BCP"/>
+                                    <f:selectItem itemLabel="Interbank" itemValue="Interbank"/>
+                                    <f:selectItem itemLabel="BBVA" itemValue="BBVA"/>
+                                    <f:selectItem itemLabel="Scotiabank" itemValue="Scotiabank"/>
+                                    <f:selectItem itemLabel="Otro" itemValue="Otro"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="numeroCuenta">Número de cuenta</h:outputLabel>
+                                <h:inputText id="numeroCuenta"
+                                             value="#{recepcionistaBean.numeroCuenta}"
+                                             maxlength="30"/>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="cci">Código interbancario (CCI)</h:outputLabel>
+                                <h:inputText id="cci"
+                                             value="#{recepcionistaBean.cci}"
+                                             maxlength="25"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- 7. SISTEMA DE PENSIONES -->
+                    <section class="recepcionista-seccion">
+                        <h3>7. Sistema de pensiones</h3>
+
+                        <div class="recepcionista-grid">
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="sistemaPension">Sistema de pensión</h:outputLabel>
+                                <h:selectOneMenu id="sistemaPension"
+                                                 value="#{recepcionistaBean.sistemaPension}">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""/>
+                                    <f:selectItem itemLabel="AFP" itemValue="AFP"/>
+                                    <f:selectItem itemLabel="ONP" itemValue="ONP"/>
+                                    <f:selectItem itemLabel="Otro" itemValue="OTRO"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="nombreAfp">Nombre de AFP</h:outputLabel>
+                                <h:selectOneMenu id="nombreAfp"
+                                                 value="#{recepcionistaBean.nombreAfp}">
+                                    <f:selectItem itemLabel="Seleccione" itemValue=""/>
+                                    <f:selectItem itemLabel="Prima" itemValue="Prima"/>
+                                    <f:selectItem itemLabel="Integra" itemValue="Integra"/>
+                                    <f:selectItem itemLabel="Profuturo" itemValue="Profuturo"/>
+                                    <f:selectItem itemLabel="Hábitat" itemValue="Habitat"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="recepcionista-campo">
+                                <h:outputLabel for="cuspp">Código CUSPP</h:outputLabel>
+                                <h:inputText id="cuspp"
+                                             value="#{recepcionistaBean.cuspp}"
+                                             maxlength="20"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- 8. DOCUMENTACIÓN -->
+                    <section class="recepcionista-seccion">
+                        <h3>8. Documentación</h3>
+
+                        <div class="recepcionista-grid">
+                            <div class="recepcionista-campo campo-completo">
+                                <h:outputLabel for="cvArchivo">Ruta o nombre del archivo CV</h:outputLabel>
+                                <h:inputText id="cvArchivo"
+                                             value="#{recepcionistaBean.cvArchivo}"
+                                             maxlength="255"
+                                             placeholder="Ejemplo: documentos/cv_recepcionista.pdf"/>
+                                <small>Este campo registra una referencia al archivo. La carga real del PDF se implementará aparte.</small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ACCIONES -->
+                    <div class="recepcionista-acciones">
+
+                        <h:link outcome="/dashboard.xhtml"
+                                styleClass="btn-cancelar">
+                            Cancelar
+                        </h:link>
+
+                        <h:commandButton value="Registrar recepcionista"
+                                         action="#{recepcionistaBean.registrar}"
+                                         styleClass="btn-registrar"/>
+
+                    </div>
+
+                </h:form>
+
+            </div>
+
+        </ui:fragment>
+
+        <ui:fragment rendered="#{not sesionBean.esAdmin}">
+            <div class="recepcionista-sin-permiso">
+                <h2>Acceso restringido</h2>
+                <p>Solo el administrador puede registrar recepcionistas.</p>
+            </div>
+        </ui:fragment>
+
+    </ui:define>
+</ui:composition>

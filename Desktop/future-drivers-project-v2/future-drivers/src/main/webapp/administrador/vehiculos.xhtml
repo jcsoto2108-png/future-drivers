@@ -1,0 +1,414 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Gestión de Vehículos</ui:define>
+
+    <ui:define name="content">
+
+        <div class="vehiculos-page">
+
+            <!-- ENCABEZADO -->
+            <div class="doc-hero">
+                <span class="doc-pill">GESTIÓN DE FLOTA</span>
+                <h1 class="doc-hero-title">Gestión de Vehículos</h1>
+                <p class="doc-hero-sub">
+                    Registro, administración y control del estado de la flota vehicular de Future Drivers.
+                </p>
+            </div>
+
+            <!-- FORMULARIO DE REGISTRO -->
+            <h:panelGroup id="contenedorRegistro"
+                          layout="block"
+                          rendered="#{sesionBean.esAdmin}">
+
+                <div class="fd-card">
+
+                    <div class="fd-section-heading">
+                        <div>
+                            <h2>Registrar nuevo vehículo</h2>
+                            <p>Completa los datos para incorporar un vehículo a la flota.</p>
+                        </div>
+                        <span class="fd-badge-role">ADMINISTRACIÓN</span>
+                    </div>
+
+                    <div class="section-banner">
+                        <span>01. Datos generales del vehículo</span>
+                        <span class="badge-pill">Información obligatoria *</span>
+                    </div>
+
+                    <h:form id="formVehiculo">
+
+                        <h:messages id="mensajes"
+                                    globalOnly="false"
+                                    showDetail="true"
+                                    showSummary="true"
+                                    styleClass="alert-box"
+                                    infoClass="alert-box"
+                                    errorClass="alert-box"
+                                    warnClass="alert-box"/>
+
+                        <div class="form-grid-3">
+
+                            <!-- PLACA -->
+                            <div class="form-group">
+                                <h:outputLabel for="placa" value="Placa *"/>
+                                <h:inputText id="placa"
+                                             value="#{vehiculosBean.nuevoVehiculo.placa}"
+                                             required="true"
+                                             requiredMessage="Ingrese la placa del vehículo."
+                                             maxlength="15"
+                                             styleClass="form-control">
+                                    <f:validateLength minimum="5" maximum="15"/>
+                                </h:inputText>
+                                <h:message for="placa" styleClass="field-message"/>
+                            </div>
+
+                            <!-- MARCA -->
+                            <div class="form-group">
+                                <h:outputLabel for="marca" value="Marca *"/>
+                                <h:inputText id="marca"
+                                             value="#{vehiculosBean.nuevoVehiculo.marca}"
+                                             required="true"
+                                             requiredMessage="Ingrese la marca."
+                                             maxlength="50"
+                                             styleClass="form-control"/>
+                                <h:message for="marca" styleClass="field-message"/>
+                            </div>
+
+                            <!-- MODELO -->
+                            <div class="form-group">
+                                <h:outputLabel for="modelo" value="Modelo *"/>
+                                <h:inputText id="modelo"
+                                             value="#{vehiculosBean.nuevoVehiculo.modelo}"
+                                             required="true"
+                                             requiredMessage="Ingrese el modelo."
+                                             maxlength="50"
+                                             styleClass="form-control"/>
+                                <h:message for="modelo" styleClass="field-message"/>
+                            </div>
+
+                            <!-- AÑO -->
+                            <div class="form-group">
+                                <h:outputLabel for="anio" value="Año *"/>
+                                <h:inputText id="anio"
+                                             value="#{vehiculosBean.nuevoVehiculo.anio}"
+                                             required="true"
+                                             requiredMessage="Ingrese el año del vehículo."
+                                             styleClass="form-control">
+                                    <f:validateLongRange minimum="1990" maximum="2035"/>
+                                </h:inputText>
+                                <h:message for="anio" styleClass="field-message"/>
+                            </div>
+
+                            <!-- COLOR -->
+                            <div class="form-group">
+                                <h:outputLabel for="color" value="Color *"/>
+                                <h:inputText id="color"
+                                             value="#{vehiculosBean.nuevoVehiculo.color}"
+                                             required="true"
+                                             requiredMessage="Ingrese el color."
+                                             maxlength="30"
+                                             styleClass="form-control"/>
+                                <h:message for="color" styleClass="field-message"/>
+                            </div>
+
+                            <!-- TIPO DE VEHÍCULO -->
+                            <div class="form-group">
+                                <h:outputLabel for="tipoVehiculo" value="Tipo de vehículo *"/>
+                                <h:selectOneMenu id="tipoVehiculo"
+                                                 value="#{vehiculosBean.nuevoVehiculo.tipoVehiculo}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione el tipo de vehículo."
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Automóvil" itemValue="AUTOMOVIL"/>
+                                    <f:selectItem itemLabel="Motocicleta" itemValue="MOTOCICLETA"/>
+                                    <f:selectItem itemLabel="Camioneta" itemValue="CAMIONETA"/>
+                                </h:selectOneMenu>
+                                <h:message for="tipoVehiculo" styleClass="field-message"/>
+                            </div>
+
+                            <!-- TRANSMISIÓN -->
+                            <div class="form-group">
+                                <h:outputLabel for="transmision" value="Transmisión *"/>
+                                <h:selectOneMenu id="transmision"
+                                                 value="#{vehiculosBean.nuevoVehiculo.tipoTransmision}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione la transmisión."
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="Mecánica" itemValue="MECANICO"/>
+                                    <f:selectItem itemLabel="Automática" itemValue="AUTOMATICO"/>
+                                </h:selectOneMenu>
+                                <h:message for="transmision" styleClass="field-message"/>
+                            </div>
+
+                            <!-- CATEGORÍA -->
+                            <div class="form-group">
+                                <h:outputLabel for="categoria" value="Categoría de licencia *"/>
+                                <h:selectOneMenu id="categoria"
+                                                 value="#{vehiculosBean.nuevoVehiculo.categoriaRequerida}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione la categoría."
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="A-I" itemValue="A-I"/>
+                                    <f:selectItem itemLabel="A-IIa" itemValue="A-IIa"/>
+                                    <f:selectItem itemLabel="A-IIb" itemValue="A-IIb"/>
+                                    <f:selectItem itemLabel="A-IIIa" itemValue="A-IIIa"/>
+                                    <f:selectItem itemLabel="A-IIIb" itemValue="A-IIIb"/>
+                                    <f:selectItem itemLabel="A-IIIc" itemValue="A-IIIc"/>
+                                </h:selectOneMenu>
+                                <h:message for="categoria" styleClass="field-message"/>
+                            </div>
+
+                            <!-- VIN -->
+                            <div class="form-group">
+                                <h:outputLabel for="vin" value="Número VIN / Chasis"/>
+                                <h:inputText id="vin"
+                                             value="#{vehiculosBean.nuevoVehiculo.numeroVin}"
+                                             maxlength="50"
+                                             styleClass="form-control"/>
+                                <small class="field-help">Campo opcional.</small>
+                            </div>
+
+                        </div>
+
+                        <div class="section-banner">
+                            <span>02. Documentación y estado</span>
+                            <span class="badge-pill">Control vehicular</span>
+                        </div>
+
+                        <div class="form-grid-3">
+
+                            <!-- SOAT -->
+                            <div class="form-group">
+                                <h:outputLabel for="soat" value="Vencimiento SOAT *"/>
+                                <h:inputText id="soat"
+                                             value="#{vehiculosBean.fechaSoatTexto}"
+                                             required="true"
+                                             requiredMessage="Ingrese la fecha de vencimiento del SOAT."
+                                             type="date"
+                                             styleClass="form-control"/>
+                                <h:message for="soat" styleClass="field-message"/>
+                            </div>
+
+                            <!-- REVISIÓN TÉCNICA -->
+                            <div class="form-group">
+                                <h:outputLabel for="revision" value="Vencimiento revisión técnica *"/>
+                                <h:inputText id="revision"
+                                             value="#{vehiculosBean.fechaRevTexto}"
+                                             required="true"
+                                             requiredMessage="Ingrese la fecha de revisión técnica."
+                                             type="date"
+                                             styleClass="form-control"/>
+                                <h:message for="revision" styleClass="field-message"/>
+                            </div>
+
+                            <!-- ESTADO -->
+                            <div class="form-group">
+                                <h:outputLabel for="estado" value="Estado del vehículo *"/>
+                                <h:selectOneMenu id="estado"
+                                                 value="#{vehiculosBean.nuevoVehiculo.estado}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione el estado."
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Disponible" itemValue="DISPONIBLE"/>
+                                    <f:selectItem itemLabel="Asignado" itemValue="ASIGNADO"/>
+                                    <f:selectItem itemLabel="Mantenimiento" itemValue="MANTENIMIENTO"/>
+                                    <f:selectItem itemLabel="Inactivo" itemValue="INACTIVO"/>
+                                </h:selectOneMenu>
+                                <h:message for="estado" styleClass="field-message"/>
+                            </div>
+
+                            <!-- OBSERVACIONES -->
+                            <div class="form-group fd-full-width">
+                                <h:outputLabel for="observaciones" value="Observaciones"/>
+                                <h:inputTextarea id="observaciones"
+                                                 value="#{vehiculosBean.nuevoVehiculo.observaciones}"
+                                                 rows="4"
+                                                 maxlength="500"
+                                                 styleClass="form-control vehiculo-textarea"/>
+                            </div>
+
+                        </div>
+
+                        <!-- BOTONES -->
+                        <div class="doc-actions">
+
+                            <h:commandButton value="Registrar vehículo"
+                                             action="#{vehiculosBean.registrarVehiculo}"
+                                             styleClass="btn btn-primary"/>
+
+                            <h:commandButton value="Limpiar formulario"
+                                             action="#{vehiculosBean.limpiarFormulario}"
+                                             immediate="true"
+                                             styleClass="btn btn-secondary"/>
+
+                        </div>
+
+                    </h:form>
+
+                </div>
+
+            </h:panelGroup>
+
+            <!-- LISTADO GENERAL -->
+            <div class="fd-card">
+
+                <div class="fd-section-heading">
+                    <div>
+                        <h2>Listado de vehículos</h2>
+                        <p>Consulta los vehículos registrados y su estado actual.</p>
+                    </div>
+                </div>
+
+                <div class="section-banner">
+                    <span>03. Flota vehicular registrada</span>
+                </div>
+
+                <h:form id="formListado">
+
+                    <h:panelGroup layout="block"
+                                  rendered="#{not empty vehiculosBean.flota}">
+
+                        <div class="table-responsive">
+                            <h:dataTable value="#{vehiculosBean.flota}"
+                                         var="vehiculo"
+                                         styleClass="table">
+
+                                <h:column>
+                                    <f:facet name="header">Placa</f:facet>
+                                    #{vehiculo.placa}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Marca</f:facet>
+                                    #{vehiculo.marca}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Modelo</f:facet>
+                                    #{vehiculo.modelo}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Tipo</f:facet>
+                                    #{vehiculo.tipoVehiculo}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Categoría</f:facet>
+                                    #{vehiculo.categoriaRequerida}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Estado</f:facet>
+                                    <span class="vehiculo-estado">
+                                        #{vehiculo.estado}
+                                    </span>
+                                </h:column>
+
+                            </h:dataTable>
+                        </div>
+
+                    </h:panelGroup>
+
+                    <h:panelGroup layout="block"
+                                  styleClass="empty-state"
+                                  rendered="#{empty vehiculosBean.flota}">
+                        <strong>No hay vehículos registrados.</strong>
+                        <p>Los vehículos que registres aparecerán en este listado.</p>
+                    </h:panelGroup>
+
+                </h:form>
+
+            </div>
+
+            <!-- VEHÍCULOS DISPONIBLES -->
+            <div class="fd-card">
+
+                <div class="fd-section-heading">
+                    <div>
+                        <h2>Vehículos disponibles</h2>
+                        <p>Vehículos disponibles para las actividades de conducción.</p>
+                    </div>
+                </div>
+
+                <div class="section-banner">
+                    <span>04. Vehículos habilitados</span>
+                </div>
+
+                <h:form id="formDisponibles">
+
+                    <h:panelGroup layout="block"
+                                  rendered="#{not empty vehiculosBean.disponibles}">
+
+                        <div class="table-responsive">
+                            <h:dataTable value="#{vehiculosBean.disponibles}"
+                                         var="vehiculoDisponible"
+                                         styleClass="table">
+
+                                <h:column>
+                                    <f:facet name="header">Placa</f:facet>
+                                    #{vehiculoDisponible.placa}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Marca</f:facet>
+                                    #{vehiculoDisponible.marca}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Modelo</f:facet>
+                                    #{vehiculoDisponible.modelo}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Tipo</f:facet>
+                                    #{vehiculoDisponible.tipoVehiculo}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Categoría</f:facet>
+                                    #{vehiculoDisponible.categoriaRequerida}
+                                </h:column>
+
+                                <h:column>
+                                    <f:facet name="header">Estado</f:facet>
+                                    <span class="vehiculo-estado">
+                                        #{vehiculoDisponible.estado}
+                                    </span>
+                                </h:column>
+
+                            </h:dataTable>
+                        </div>
+
+                    </h:panelGroup>
+
+                    <h:panelGroup layout="block"
+                                  styleClass="empty-state"
+                                  rendered="#{empty vehiculosBean.disponibles}">
+                        <strong>No hay vehículos disponibles actualmente.</strong>
+                        <p>Cuando existan vehículos habilitados, aparecerán en este listado.</p>
+                    </h:panelGroup>
+
+                </h:form>
+
+            </div>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>

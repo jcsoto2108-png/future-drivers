@@ -1,0 +1,219 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Mis horarios</ui:define>
+    <ui:define name="eyebrow">PANEL DEL ALUMNO</ui:define>
+    <ui:define name="heading">Mis horarios</ui:define>
+
+    <ui:define name="content">
+
+        <section class="al-horario">
+
+            <!-- ENCABEZADO -->
+            <div class="al-horario-header">
+                <div>
+                    <h2>Mi programación de clases</h2>
+                    <p>Consulta tus clases programadas, instructores y vehículos asignados.</p>
+                </div>
+
+                <h:form>
+                    <h:commandButton value="Actualizar"
+                                     action="#{alumnoHorarioBean.cargarHorarios}"
+                                     styleClass="al-btn-refresh"/>
+                </h:form>
+            </div>
+
+            <!-- MENSAJES -->
+            <h:messages id="mensajes"
+                        globalOnly="true"
+                        infoClass="mensaje-info"
+                        errorClass="mensaje-error"
+                        warnClass="mensaje-warn"/>
+
+            <!-- INDICADORES -->
+            <div class="al-horario-indicadores">
+
+                <div class="al-horario-indicador">
+                    <span>Total de clases</span>
+                    <strong>#{alumnoHorarioBean.totalClases}</strong>
+                </div>
+
+                <div class="al-horario-indicador">
+                    <span>Programadas</span>
+                    <strong>#{alumnoHorarioBean.totalProgramadas}</strong>
+                </div>
+
+                <div class="al-horario-indicador">
+                    <span>Prácticas</span>
+                    <strong>#{alumnoHorarioBean.totalPracticas}</strong>
+                </div>
+
+                <div class="al-horario-indicador">
+                    <span>Teóricas</span>
+                    <strong>#{alumnoHorarioBean.totalTeoricas}</strong>
+                </div>
+
+                <div class="al-horario-indicador">
+                    <span>Completadas</span>
+                    <strong>#{alumnoHorarioBean.totalCompletadas}</strong>
+                </div>
+
+            </div>
+
+            <!-- FILTROS -->
+            <div class="al-horario-filtros">
+                <h3>Filtrar mis clases</h3>
+
+                <h:form id="formFiltros">
+
+                    <div class="al-filtros-grid">
+
+                        <div class="al-filtro-campo">
+                            <h:outputLabel for="modalidad" value="Tipo de clase"/>
+
+                            <h:selectOneMenu id="modalidad"
+                                             value="#{alumnoHorarioBean.filtroModalidad}">
+                                <f:selectItem itemLabel="Todas las modalidades"
+                                              itemValue="TODAS"/>
+                                <f:selectItem itemLabel="Clase práctica"
+                                              itemValue="PRACTICA"/>
+                                <f:selectItem itemLabel="Clase teórica"
+                                              itemValue="TEORICA"/>
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="al-filtro-campo">
+                            <h:outputLabel for="estado" value="Estado"/>
+
+                            <h:selectOneMenu id="estado"
+                                             value="#{alumnoHorarioBean.filtroEstado}">
+                                <f:selectItem itemLabel="Todos los estados"
+                                              itemValue="TODOS"/>
+                                <f:selectItem itemLabel="Programada"
+                                              itemValue="PROGRAMADA"/>
+                                <f:selectItem itemLabel="En curso"
+                                              itemValue="EN_CURSO"/>
+                                <f:selectItem itemLabel="Completada"
+                                              itemValue="COMPLETADA"/>
+                                <f:selectItem itemLabel="Cancelada"
+                                              itemValue="CANCELADA"/>
+                                <f:selectItem itemLabel="Reprogramada"
+                                              itemValue="REPROGRAMADA"/>
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="al-filtro-acciones">
+                            <h:commandButton value="Aplicar filtros"
+                                             action="#{alumnoHorarioBean.filtrar}"
+                                             styleClass="fd-btn-primary"/>
+
+                            <h:commandButton value="Limpiar"
+                                             action="#{alumnoHorarioBean.limpiarFiltros}"
+                                             immediate="true"
+                                             styleClass="fd-btn-secondary"/>
+                        </div>
+
+                    </div>
+                </h:form>
+            </div>
+
+            <!-- LISTADO -->
+            <div class="al-horario-listado">
+                <div class="al-horario-listado-header">
+                    <h3>Mis clases</h3>
+                    <span>
+                        #{alumnoHorarioBean.horarios.size()} clase(s)
+                    </span>
+                </div>
+
+                <h:panelGroup layout="block"
+                              rendered="#{empty alumnoHorarioBean.horarios}"
+                              styleClass="al-horario-vacio">
+
+                    <h3>No tienes clases registradas</h3>
+                    <p>Cuando se programen tus clases, aparecerán en esta sección.</p>
+
+                </h:panelGroup>
+
+                <ui:repeat value="#{alumnoHorarioBean.horarios}" var="horario">
+
+                    <article class="al-horario-card">
+
+                        <div class="al-horario-card-fecha">
+                            <strong>#{horario.fecha}</strong>
+                            <span>#{horario.diaSemana}</span>
+                        </div>
+
+                        <div class="al-horario-card-contenido">
+
+                            <div class="al-horario-card-titulo">
+                                <h4>#{horario.modalidadEtiqueta}</h4>
+                                <span class="al-estado">
+                                    #{horario.estadoEtiqueta}
+                                </span>
+                            </div>
+
+                            <div class="al-horario-detalles">
+
+                                <div>
+                                    <span>Horario</span>
+                                    <strong>
+                                        #{horario.horaInicio} - #{horario.horaFin}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Instructor</span>
+                                    <strong>
+                                        #{empty horario.nombreInstructor
+                                            ? 'No asignado'
+                                            : horario.nombreInstructor}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Paquete</span>
+                                    <strong>
+                                        #{empty horario.nombrePaquete
+                                            ? 'Sin paquete'
+                                            : horario.nombrePaquete}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Categoría</span>
+                                    <strong>
+                                        #{empty horario.categoriaLicencia
+                                            ? 'No especificada'
+                                            : horario.categoriaLicencia}
+                                    </strong>
+                                </div>
+
+                                <div>
+                                    <span>Vehículo</span>
+                                    <strong>
+                                        #{empty horario.placaVehiculo
+                                            ? 'No asignado'
+                                            : horario.placaVehiculo}
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </ui:repeat>
+
+            </div>
+
+        </section>
+
+    </ui:define>
+
+</ui:composition>

@@ -1,0 +1,602 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">
+        Paquetes y Ofertas
+    </ui:define>
+
+    <ui:define name="eyebrow">
+        GESTIÓN COMERCIAL
+    </ui:define>
+
+    <ui:define name="content">
+
+        <div class="paquetes-page">
+
+            <div class="doc-hero">
+                <span class="doc-pill">ADMINISTRACIÓN</span>
+                <h2 class="doc-hero-title">Registro de Paquetes y Ofertas</h2>
+                <p class="doc-hero-sub">
+                    Administra los paquetes de formación, precios y promociones
+                    de FUTURE DRIVERS.
+                </p>
+            </div>
+
+            <h:form id="formPaquetes">
+
+                <h:messages id="mensajes"
+                            globalOnly="false"
+                            showSummary="true"
+                            showDetail="true"
+                            styleClass="alert-box"
+                            errorClass="alert-box"
+                            infoClass="alert-box"
+                            warnClass="alert-box"/>
+
+                <div class="fd-card">
+
+                    <!-- 1. INFORMACIÓN GENERAL -->
+                    <div class="section-banner">
+                        <span>1. Información general del paquete</span>
+                        <span class="badge-pill">Datos principales</span>
+                    </div>
+
+                    <div class="form-grid-3">
+
+                        <div class="form-group">
+                            <h:outputLabel for="codigo" value="Código del paquete"/>
+                            <h:inputText id="codigo"
+                                         value="#{paquetesOfertasBean.nuevoPaquete.codigoPaquete}"
+                                         styleClass="form-control"
+                                         maxlength="20"
+                                         required="true"
+                                         requiredMessage="Ingrese el código del paquete."/>
+                            <h:message for="codigo" styleClass="field-message"/>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="nombre" value="Nombre del paquete"/>
+                            <h:inputText id="nombre"
+                                         value="#{paquetesOfertasBean.nuevoPaquete.nombre}"
+                                         styleClass="form-control"
+                                         maxlength="100"
+                                         required="true"
+                                         requiredMessage="Ingrese el nombre del paquete."/>
+                            <h:message for="nombre" styleClass="field-message"/>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="categoria" value="Categoría de licencia"/>
+                            <h:selectOneMenu id="categoria"
+                                             value="#{paquetesOfertasBean.nuevoPaquete.categoriaLicencia}"
+                                             styleClass="form-control"
+                                             required="true"
+                                             requiredMessage="Seleccione una categoría.">
+
+                                <f:selectItem itemLabel="Seleccione una categoría"
+                                              itemValue=""
+                                              noSelectionOption="true"/>
+                                <f:selectItem itemLabel="A-I" itemValue="A-I"/>
+                                <f:selectItem itemLabel="A-IIa" itemValue="A-IIa"/>
+                                <f:selectItem itemLabel="A-IIb" itemValue="A-IIb"/>
+                                <f:selectItem itemLabel="A-IIIa" itemValue="A-IIIa"/>
+                                <f:selectItem itemLabel="A-IIIb" itemValue="A-IIIb"/>
+                                <f:selectItem itemLabel="A-IIIc" itemValue="A-IIIc"/>
+
+                            </h:selectOneMenu>
+                            <h:message for="categoria" styleClass="field-message"/>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="modalidad" value="Modalidad de formación"/>
+                            <h:selectOneMenu id="modalidad"
+                                             value="#{paquetesOfertasBean.nuevoPaquete.modalidad}"
+                                             styleClass="form-control"
+                                             required="true"
+                                             requiredMessage="Seleccione una modalidad.">
+
+                                <f:selectItem itemLabel="Seleccione modalidad"
+                                              itemValue=""
+                                              noSelectionOption="true"/>
+                                <f:selectItem itemLabel="Integral (Teoría + Circuito + Vía Pública)"
+                                              itemValue="Integral (Teoría + Circuito + Vía Pública)"/>
+                                <f:selectItem itemLabel="Teórico y práctico"
+                                              itemValue="Teórico y práctico"/>
+                                <f:selectItem itemLabel="Solo teoría"
+                                              itemValue="Solo teoría"/>
+                                <f:selectItem itemLabel="Solo práctica"
+                                              itemValue="Solo práctica"/>
+
+                            </h:selectOneMenu>
+                            <h:message for="modalidad" styleClass="field-message"/>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="estado" value="Estado del paquete"/>
+                            <h:selectOneMenu id="estado"
+                                             value="#{paquetesOfertasBean.nuevoPaquete.estado}"
+                                             styleClass="form-control"
+                                             required="true">
+
+                                <f:selectItem itemLabel="Activo" itemValue="Activo"/>
+                                <f:selectItem itemLabel="Inactivo" itemValue="Inactivo"/>
+                                <f:selectItem itemLabel="Borrador" itemValue="Borrador"/>
+
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="etiqueta" value="Etiqueta comercial"/>
+                            <h:inputText id="etiqueta"
+                                         value="#{paquetesOfertasBean.nuevoPaquete.etiquetaComercial}"
+                                         styleClass="form-control"
+                                         maxlength="50"/>
+                        </div>
+
+                        <div class="form-group fd-full-width">
+                            <h:outputLabel for="descripcion" value="Descripción del paquete"/>
+                            <h:inputTextarea id="descripcion"
+                                             value="#{paquetesOfertasBean.nuevoPaquete.descripcion}"
+                                             styleClass="form-control"
+                                             rows="4"
+                                             maxlength="2000"/>
+                        </div>
+
+                    </div>
+
+                    <!-- 2. HORAS DE FORMACIÓN -->
+                    <div class="section-banner">
+                        <span>2. Distribución de horas de formación</span>
+                        <span class="badge-pill">Plan académico</span>
+                    </div>
+
+                    <div class="form-grid-3">
+
+                        <div class="form-group">
+                            <h:outputLabel for="horasTeoricas" value="Horas teóricas"/>
+                            <h:inputText id="horasTeoricas"
+                                         value="#{paquetesOfertasBean.nuevoPaquete.horasTeoricas}"
+                                         styleClass="form-control"
+                                         required="true"
+                                         requiredMessage="Ingrese las horas teóricas.">
+                                <f:convertNumber integerOnly="true"/>
+                            </h:inputText>
+                            <h:message for="horasTeoricas" styleClass="field-message"/>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="horasCircuito" value="Horas de circuito"/>
+                            <h:inputText id="horasCircuito"
+                                         value="#{paquetesOfertasBean.nuevoPaquete.horasCircuito}"
+                                         styleClass="form-control"
+                                         required="true"
+                                         requiredMessage="Ingrese las horas de circuito.">
+                                <f:convertNumber integerOnly="true"/>
+                            </h:inputText>
+                            <h:message for="horasCircuito" styleClass="field-message"/>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="horasViaPublica" value="Horas de vía pública"/>
+                            <h:inputText id="horasViaPublica"
+                                         value="#{paquetesOfertasBean.nuevoPaquete.horasViaPublica}"
+                                         styleClass="form-control"
+                                         required="true"
+                                         requiredMessage="Ingrese las horas de vía pública.">
+                                <f:convertNumber integerOnly="true"/>
+                            </h:inputText>
+                            <h:message for="horasViaPublica" styleClass="field-message"/>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="transmision" value="Transmisión del vehículo"/>
+                            <h:selectOneMenu id="transmision"
+                                             value="#{paquetesOfertasBean.nuevoPaquete.tipoTransmision}"
+                                             styleClass="form-control"
+                                             required="true">
+
+                                <f:selectItem itemLabel="Mecánico (Doble Comando)"
+                                              itemValue="Mecánico (Doble Comando)"/>
+                                <f:selectItem itemLabel="Automático"
+                                              itemValue="Automático"/>
+                                <f:selectItem itemLabel="Mecánico y automático"
+                                              itemValue="Mecánico y automático"/>
+
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="simulador" value="Incluye simulador"/>
+                            <h:selectOneMenu id="simulador"
+                                             value="#{paquetesOfertasBean.nuevoPaquete.incluyeSimulador}"
+                                             styleClass="form-control">
+
+                                <f:selectItem itemLabel="Sí (40 preguntas / 40 min)"
+                                              itemValue="Sí (40 preguntas / 40 min)"/>
+                                <f:selectItem itemLabel="Sí" itemValue="Sí"/>
+                                <f:selectItem itemLabel="No" itemValue="No"/>
+
+                            </h:selectOneMenu>
+                        </div>
+
+                        <div class="form-group">
+                            <h:outputLabel for="examenMedico" value="Examen médico"/>
+                            <h:selectOneMenu id="examenMedico"
+                                             value="#{paquetesOfertasBean.nuevoPaquete.incluyeExamenMedico}"
+                                             styleClass="form-control">
+
+                                <f:selectItem itemLabel="No incluido" itemValue="No incluido"/>
+                                <f:selectItem itemLabel="Incluido" itemValue="Incluido"/>
+
+                            </h:selectOneMenu>
+                        </div>
+
+                    </div>
+
+                    <!-- RESUMEN DE HORAS -->
+                    <div class="summary-box mt-3">
+                        <h3>Resumen de horas prácticas</h3>
+
+                        <div class="summary-row">
+                            <span>Horas de circuito</span>
+                            <strong>
+                                <h:outputText value="#{empty paquetesOfertasBean.nuevoPaquete.horasCircuito ? 0 : paquetesOfertasBean.nuevoPaquete.horasCircuito}"/>
+                            </strong>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Horas de vía pública</span>
+                            <strong>
+                                <h:outputText value="#{empty paquetesOfertasBean.nuevoPaquete.horasViaPublica ? 0 : paquetesOfertasBean.nuevoPaquete.horasViaPublica}"/>
+                            </strong>
+                        </div>
+
+                        <div class="summary-total-row">
+                            <span>Total horas prácticas</span>
+                            <strong class="summary-total-amount">
+                                <h:outputText value="#{(empty paquetesOfertasBean.nuevoPaquete.horasCircuito ? 0 : paquetesOfertasBean.nuevoPaquete.horasCircuito) + (empty paquetesOfertasBean.nuevoPaquete.horasViaPublica ? 0 : paquetesOfertasBean.nuevoPaquete.horasViaPublica)}"/>
+                                h
+                            </strong>
+                        </div>
+                    </div>
+
+                    <!-- 3. PRECIO -->
+                    <div class="section-banner">
+                        <span>3. Precio del paquete</span>
+                        <span class="badge-pill">Configuración económica</span>
+                    </div>
+
+                    <div class="form-grid-3">
+
+                        <div class="form-group">
+                            <h:outputLabel for="precio" value="Precio regular (S/)"/>
+                            <h:inputText id="precio"
+                                         value="#{paquetesOfertasBean.nuevoPaquete.precioTotal}"
+                                         styleClass="form-control"
+                                         required="true"
+                                         requiredMessage="Ingrese el precio del paquete.">
+                                <f:convertNumber minFractionDigits="2"
+                                                 maxFractionDigits="2"/>
+                            </h:inputText>
+                            <h:message for="precio" styleClass="field-message"/>
+                        </div>
+
+                    </div>
+
+                    <!-- 4. OFERTA -->
+                    <div class="section-banner">
+                        <span>4. Configuración de oferta</span>
+                        <span class="badge-pill">Opcional</span>
+                    </div>
+
+                    <div class="offer-activation">
+                        <h:selectBooleanCheckbox id="activarOferta"
+                                                 value="#{paquetesOfertasBean.ofertaActiva}"/>
+                        <h:outputLabel for="activarOferta"
+                                       value="Deseo registrar una oferta para este paquete."/>
+                    </div>
+
+                    <div class="fd-card offer-details mt-3">
+
+                        <div class="offer-heading">
+                            <h3>Datos de la promoción</h3>
+                            <p>
+                                Completa estos datos únicamente cuando hayas activado
+                                el registro de una oferta.
+                            </p>
+                        </div>
+
+                        <div class="form-grid-3">
+
+                            <div class="form-group">
+                                <h:outputLabel for="tituloOferta" value="Título de la oferta"/>
+                                <h:inputText id="tituloOferta"
+                                             value="#{paquetesOfertasBean.nuevaOferta.titulo}"
+                                             styleClass="form-control"
+                                             maxlength="100"
+                                             required="#{paquetesOfertasBean.ofertaActiva}"
+                                             requiredMessage="Ingrese el título de la oferta."/>
+                                <h:message for="tituloOferta" styleClass="field-message"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="tipoDescuento" value="Tipo de descuento"/>
+                                <h:selectOneMenu id="tipoDescuento"
+                                                 value="#{paquetesOfertasBean.tipoDescuentoFormulario}"
+                                                 styleClass="form-control"
+                                                 required="#{paquetesOfertasBean.ofertaActiva}">
+
+                                    <f:selectItem itemLabel="Porcentaje (%)"
+                                                  itemValue="PORCENTAJE"/>
+                                    <f:selectItem itemLabel="Monto fijo (S/)"
+                                                  itemValue="MONTO"/>
+                                    <f:selectItem itemLabel="Precio promocional"
+                                                  itemValue="PRECIO_PROMO"/>
+
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="valorDescuento" value="Valor del descuento"/>
+                                <h:inputText id="valorDescuento"
+                                             value="#{paquetesOfertasBean.nuevaOferta.valorDescuento}"
+                                             styleClass="form-control"
+                                             required="#{paquetesOfertasBean.ofertaActiva}"
+                                             requiredMessage="Ingrese el valor del descuento.">
+                                    <f:convertNumber minFractionDigits="0"
+                                                     maxFractionDigits="2"/>
+                                </h:inputText>
+                                <h:message for="valorDescuento" styleClass="field-message"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="cupon" value="Código de cupón"/>
+                                <h:inputText id="cupon"
+                                             value="#{paquetesOfertasBean.nuevaOferta.codigoCupon}"
+                                             styleClass="form-control"
+                                             maxlength="20"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="fechaInicio" value="Fecha de inicio"/>
+                                <h:inputText id="fechaInicio"
+                                             type="date"
+                                             value="#{paquetesOfertasBean.fechaInicioOferta}"
+                                             styleClass="form-control"
+                                             required="#{paquetesOfertasBean.ofertaActiva}"
+                                             requiredMessage="Seleccione la fecha de inicio."/>
+                                <h:message for="fechaInicio" styleClass="field-message"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="fechaFin" value="Fecha de finalización"/>
+                                <h:inputText id="fechaFin"
+                                             type="date"
+                                             value="#{paquetesOfertasBean.fechaFinOferta}"
+                                             styleClass="form-control"
+                                             required="#{paquetesOfertasBean.ofertaActiva}"
+                                             requiredMessage="Seleccione la fecha de finalización."/>
+                                <h:message for="fechaFin" styleClass="field-message"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="cupos" value="Cupos disponibles"/>
+                                <h:inputText id="cupos"
+                                             value="#{paquetesOfertasBean.nuevaOferta.cuposDisponibles}"
+                                             styleClass="form-control">
+                                    <f:convertNumber integerOnly="true"/>
+                                </h:inputText>
+                            </div>
+
+                            <div class="form-group fd-full-width">
+                                <h:outputLabel for="condiciones" value="Condiciones de la oferta"/>
+                                <h:inputTextarea id="condiciones"
+                                                 value="#{paquetesOfertasBean.nuevaOferta.condiciones}"
+                                                 styleClass="form-control"
+                                                 rows="3"/>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- RESUMEN ECONÓMICO -->
+                    <div class="summary-box mt-3">
+                        <h3>Resumen económico</h3>
+
+                        <div class="summary-row">
+                            <span>Precio regular</span>
+                            <strong>
+                                S/
+                                <h:outputText value="#{paquetesOfertasBean.nuevoPaquete.precioTotal}">
+                                    <f:convertNumber minFractionDigits="2"
+                                                     maxFractionDigits="2"/>
+                                </h:outputText>
+                            </strong>
+                        </div>
+
+                        <h:panelGroup rendered="#{paquetesOfertasBean.ofertaActiva}"
+                                      layout="block">
+
+                            <div class="summary-row">
+                                <span>Ahorro</span>
+                                <strong>
+                                    S/
+                                    <h:outputText value="#{paquetesOfertasBean.ahorro}">
+                                        <f:convertNumber minFractionDigits="2"
+                                                         maxFractionDigits="2"/>
+                                    </h:outputText>
+                                </strong>
+                            </div>
+
+                            <div class="summary-total-row">
+                                <span>Precio promocional estimado</span>
+                                <strong class="summary-total-amount">
+                                    S/
+                                    <h:outputText value="#{paquetesOfertasBean.precioFinal}">
+                                        <f:convertNumber minFractionDigits="2"
+                                                         maxFractionDigits="2"/>
+                                    </h:outputText>
+                                </strong>
+                            </div>
+
+                        </h:panelGroup>
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="doc-actions">
+
+                        <h:commandButton value="Limpiar formulario"
+                                         action="#{paquetesOfertasBean.limpiarFormulario}"
+                                         immediate="true"
+                                         styleClass="btn btn-secondary"/>
+
+                        <h:commandButton value="Guardar paquete y oferta"
+                                         action="#{paquetesOfertasBean.guardarPaqueteYOferta}"
+                                         styleClass="btn btn-primary"/>
+
+                    </div>
+
+                </div>
+
+                <!-- CATÁLOGO DE PAQUETES -->
+                <div class="fd-card mt-3">
+
+                    <div class="fd-section-heading">
+                        <div>
+                            <h2>Paquetes registrados</h2>
+                            <p>Listado de paquetes disponibles en FUTURE DRIVERS.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <h:dataTable value="#{paquetesOfertasBean.paquetes}"
+                                     var="p"
+                                     styleClass="table"
+                                     rendered="#{not empty paquetesOfertasBean.paquetes}">
+
+                            <h:column>
+                                <f:facet name="header">Código</f:facet>
+                                <h:outputText value="#{p.codigoPaquete}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Nombre</f:facet>
+                                <h:outputText value="#{p.nombre}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Categoría</f:facet>
+                                <h:outputText value="#{p.categoriaLicencia}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Horas</f:facet>
+                                <h:outputText value="#{p.totalHoras}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Precio</f:facet>
+                                S/
+                                <h:outputText value="#{p.precioTotal}">
+                                    <f:convertNumber minFractionDigits="2"
+                                                     maxFractionDigits="2"/>
+                                </h:outputText>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Estado</f:facet>
+                                <span class="badge badge-success">
+                                    <h:outputText value="#{p.estado}"/>
+                                </span>
+                            </h:column>
+
+                        </h:dataTable>
+
+                        <h:panelGroup rendered="#{empty paquetesOfertasBean.paquetes}"
+                                      layout="block">
+                            <p class="fd-text-secondary">
+                                Todavía no hay paquetes registrados.
+                            </p>
+                        </h:panelGroup>
+
+                    </div>
+                </div>
+
+                <!-- CATÁLOGO DE OFERTAS -->
+                <div class="fd-card mt-3">
+
+                    <div class="fd-section-heading">
+                        <div>
+                            <h2>Ofertas registradas</h2>
+                            <p>Promociones y descuentos configurados.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <h:dataTable value="#{paquetesOfertasBean.ofertas}"
+                                     var="o"
+                                     styleClass="table"
+                                     rendered="#{not empty paquetesOfertasBean.ofertas}">
+
+                            <h:column>
+                                <f:facet name="header">Título</f:facet>
+                                <h:outputText value="#{o.titulo}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Tipo de descuento</f:facet>
+                                <h:outputText value="#{o.tipoDescuento}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Valor</f:facet>
+                                <h:outputText value="#{o.valorDescuento}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Cupón</f:facet>
+                                <h:outputText value="#{o.codigoCupon}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Fecha inicio</f:facet>
+                                <h:outputText value="#{o.fechaInicio}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Fecha fin</f:facet>
+                                <h:outputText value="#{o.fechaFin}"/>
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Estado</f:facet>
+                                <span class="badge badge-success">
+                                    <h:outputText value="#{o.activa ? 'Activa' : 'Inactiva'}"/>
+                                </span>
+                            </h:column>
+
+                        </h:dataTable>
+
+                        <h:panelGroup rendered="#{empty paquetesOfertasBean.ofertas}"
+                                      layout="block">
+                            <p class="fd-text-secondary">
+                                Todavía no hay ofertas registradas.
+                            </p>
+                        </h:panelGroup>
+
+                    </div>
+                </div>
+
+            </h:form>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>

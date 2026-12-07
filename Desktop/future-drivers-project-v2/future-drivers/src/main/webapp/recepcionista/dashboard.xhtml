@@ -1,0 +1,40 @@
+
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Panel de Recepcionista</ui:define>
+    <ui:define name="eyebrow">GESTIÓN ADMINISTRATIVA</ui:define>
+    <ui:define name="heading">Panel de Recepcionista</ui:define>
+
+    <ui:define name="content">
+        <div class="card">
+            <h2>Bienvenido al área de Recepción</h2>
+            <p>Desde este panel puedes gestionar la atención de los alumnos y las matrículas.</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>Alumnos</h3>
+                <p>Consultar y registrar alumnos.</p>
+                <h:link outcome="/alumnos" value="Gestionar alumnos"
+                        styleClass="btn btn-primary"/>
+            </div>
+
+            <div class="card">
+                <h3>Matrículas</h3>
+                <p>Registrar y consultar matrículas.</p>
+                <h:link outcome="/matriculas" value="Gestionar matrículas"
+                        styleClass="btn btn-primary"/>
+            </div>
+
+            <div class="card">
+                <h3>Pagos</h3>
+                <p>Consultar pagos y abonos.</p>
+                <h:link outcome="/pagos" value="Gestionar pagos"
+                        styleClass="btn btn-primary"/>
+            </div>
+        </div>
+    </ui:define>
+</ui:composition>

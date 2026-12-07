@@ -1,0 +1,37 @@
+mvn clean package
+docker compose up -d --build
+docker compose ps
+docker compose logs tomcat --tail=100
+
+Campo	Valor
+DNI	70496164
+Nombres	Juan Carlos
+Apellidos	Soto Quispe
+Correo	admin@fd.com   contraseña:Admin123!FD2026
+Rol	ADMIN
+Estado	Activo
+Contraseña	Se almacenará como hash PBKDF2
+
+No te preocupes 😊. Tenemos dos contraseñas distintas en tu proyecto:
+Usuario	Servicio	Contraseña que configuramos
+fd_user	MySQL de Docker (puerto 3307)	fd_password
+root	MySQL de Docker	rootpassword
+root	MariaDB de XAMPP (puerto 3306)	Puede ser vacía, si no la cambiaste
+
+
+instructor
+liam@fd.com  contraseña:fd-instructor
+oscar_fd@fd.com  contraseña:12345678
+luis@futuredrivers.com
+
+alumno FD@80808080@FutureDrivers.com contraseña 80808080
+FD60606060@FutureDrivers.com
+Contraseña inicial 60606060
+FD90909080@FutureDrivers.com
+
+http://localhost:8080/instructor/disponibilidad.xhtml
+
+
+docker run --rm -v //var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --scanners vuln --pkg-types os --timeout 15m future-drivers-tomcat:latest > reporte-trivy-os.txt
+
+contraseña sparck  FdSpark_R0_2026!

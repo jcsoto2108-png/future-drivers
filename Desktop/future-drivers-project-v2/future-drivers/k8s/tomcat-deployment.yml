@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fd-tomcat
+  namespace: future-drivers
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fd-tomcat
+  template:
+    metadata:
+      labels:
+        app: fd-tomcat
+    spec:
+      containers:
+        - name: tomcat
+          image: <AWS_ACCOUNT_ID>.dkr.ecr.<REGION>.amazonaws.com/future-drivers:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: fd-config
+            - secretRef:
+                name: fd-secrets

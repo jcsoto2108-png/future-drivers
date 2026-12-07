@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui:composition template="/WEB-INF/template.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <ui:define name="title">Registrar Instructor</ui:define>
+    <ui:define name="eyebrow">GESTIÓN ACADÉMICA</ui:define>
+
+    <ui:define name="content">
+
+        <div class="instructor-page">
+
+            <!-- ENCABEZADO -->
+            <section class="doc-hero">
+                <div>
+                    <span class="doc-pill">FUTURE DRIVERS</span>
+                    <h1 class="doc-hero-title">Registro de instructores</h1>
+                    <p class="doc-hero-sub">
+                        Registra y administra la información personal,
+                        académica, laboral y financiera de los instructores.
+                    </p>
+                </div>
+            </section>
+
+            <!-- FORMULARIO DE REGISTRO -->
+            <h:panelGroup id="contenedorRegistro"
+                          layout="block"
+                          rendered="#{sesionBean.esAdmin}">
+
+                <h:form id="formInstructor"
+                        enctype="multipart/form-data">
+
+                    <h:messages id="mensajes"
+                                globalOnly="true"
+                                showSummary="true"
+                                showDetail="true"
+                                styleClass="fd-messages"/>
+
+                    <!-- DATOS PERSONALES -->
+                    <section class="fd-card instructor-card">
+
+                        <div class="section-banner">
+                            <div>
+                                <span class="badge-pill">01</span>
+                                <h2>Datos personales</h2>
+                            </div>
+                        </div>
+
+                        <div class="instructor-grid">
+
+                            <div class="form-group">
+                                <h:outputLabel for="nombres"
+                                               value="Nombres *"/>
+                                <h:inputText id="nombres"
+                                             value="#{instructoresBean.nombres}"
+                                             required="true"
+                                             requiredMessage="Ingrese los nombres."
+                                             maxlength="100"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="apellidoPaterno"
+                                               value="Apellido paterno *"/>
+                                <h:inputText id="apellidoPaterno"
+                                             value="#{instructoresBean.apellidoPaterno}"
+                                             required="true"
+                                             requiredMessage="Ingrese el apellido paterno."
+                                             maxlength="50"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="apellidoMaterno"
+                                               value="Apellido materno *"/>
+                                <h:inputText id="apellidoMaterno"
+                                             value="#{instructoresBean.apellidoMaterno}"
+                                             required="true"
+                                             requiredMessage="Ingrese el apellido materno."
+                                             maxlength="50"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="tipoDoc"
+                                               value="Tipo de documento *"/>
+                                <h:selectOneMenu id="tipoDoc"
+                                                 value="#{instructoresBean.tipoDoc}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione el tipo de documento."
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="DNI"
+                                                  itemValue="DNI"/>
+                                    <f:selectItem itemLabel="Carné de extranjería"
+                                                  itemValue="CE"/>
+                                    <f:selectItem itemLabel="Pasaporte"
+                                                  itemValue="Pasaporte"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="dni"
+                                               value="Número de documento *"/>
+                                <h:inputText id="dni"
+                                             value="#{instructoresBean.dni}"
+                                             required="true"
+                                             requiredMessage="Ingrese el número de documento."
+                                             maxlength="20"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="fechaNacimiento"
+                                               value="Fecha de nacimiento *"/>
+                                <h:inputText id="fechaNacimiento"
+                                             value="#{instructoresBean.fechaNacimiento}"
+                                             required="true"
+                                             requiredMessage="Ingrese la fecha de nacimiento."
+                                             styleClass="form-control"
+                                             pt:type="date"
+                                             xmlns:pt="jakarta.faces.passthrough"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="genero"
+                                               value="Género"/>
+                                <h:selectOneMenu id="genero"
+                                                 value="#{instructoresBean.genero}"
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""/>
+                                    <f:selectItem itemLabel="Masculino"
+                                                  itemValue="M"/>
+                                    <f:selectItem itemLabel="Femenino"
+                                                  itemValue="F"/>
+                                    <f:selectItem itemLabel="Otro"
+                                                  itemValue="Otro"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="estadoCivil"
+                                               value="Estado civil"/>
+                                <h:selectOneMenu id="estadoCivil"
+                                                 value="#{instructoresBean.estadoCivil}"
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""/>
+                                    <f:selectItem itemLabel="Soltero"
+                                                  itemValue="Soltero"/>
+                                    <f:selectItem itemLabel="Casado"
+                                                  itemValue="Casado"/>
+                                    <f:selectItem itemLabel="Divorciado"
+                                                  itemValue="Divorciado"/>
+                                    <f:selectItem itemLabel="Viudo"
+                                                  itemValue="Viudo"/>
+                                    <f:selectItem itemLabel="Conviviente"
+                                                  itemValue="Conviviente"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="telefono"
+                                               value="Teléfono *"/>
+                                <h:inputText id="telefono"
+                                             value="#{instructoresBean.telefono}"
+                                             required="true"
+                                             requiredMessage="Ingrese el teléfono."
+                                             maxlength="20"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="email"
+                                               value="Correo electrónico *"/>
+                                <h:inputText id="email"
+                                             value="#{instructoresBean.email}"
+                                             required="true"
+                                             requiredMessage="Ingrese el correo electrónico."
+                                             maxlength="100"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="direccion"
+                                               value="Dirección"/>
+                                <h:inputText id="direccion"
+                                             value="#{instructoresBean.direccion}"
+                                             maxlength="200"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="ubigeo"
+                                               value="Ubigeo"/>
+                                <h:inputText id="ubigeo"
+                                             value="#{instructoresBean.ubigeo}"
+                                             maxlength="10"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="contactoEmergencia"
+                                               value="Contacto de emergencia"/>
+                                <h:inputText id="contactoEmergencia"
+                                             value="#{instructoresBean.contactoEmergencia}"
+                                             maxlength="100"
+                                             styleClass="form-control"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- FORMACIÓN ACADÉMICA -->
+                    <section class="fd-card instructor-card">
+
+                        <div class="section-banner">
+                            <div>
+                                <span class="badge-pill">02</span>
+                                <h2>Formación académica</h2>
+                            </div>
+                        </div>
+
+                        <div class="instructor-grid">
+
+                            <div class="form-group">
+                                <h:outputLabel for="gradoAcademico"
+                                               value="Grado académico"/>
+                                <h:selectOneMenu id="gradoAcademico"
+                                                 value="#{instructoresBean.gradoAcademico}"
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""/>
+                                    <f:selectItem itemLabel="Secundaria"
+                                                  itemValue="Secundaria"/>
+                                    <f:selectItem itemLabel="Técnico"
+                                                  itemValue="Técnico"/>
+                                    <f:selectItem itemLabel="Bachiller"
+                                                  itemValue="Bachiller"/>
+                                    <f:selectItem itemLabel="Licenciado"
+                                                  itemValue="Licenciado"/>
+                                    <f:selectItem itemLabel="Titulado"
+                                                  itemValue="Titulado"/>
+                                    <f:selectItem itemLabel="Maestría"
+                                                  itemValue="Maestría"/>
+                                    <f:selectItem itemLabel="Doctorado"
+                                                  itemValue="Doctorado"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="especialidad"
+                                               value="Especialidad"/>
+                                <h:inputText id="especialidad"
+                                             value="#{instructoresBean.especialidad}"
+                                             maxlength="100"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="institucionEgreso"
+                                               value="Institución de egreso"/>
+                                <h:inputText id="institucionEgreso"
+                                             value="#{instructoresBean.institucionEgreso}"
+                                             maxlength="150"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="codigoInstructor"
+                                               value="Código de instructor"/>
+                                <h:inputText id="codigoInstructor"
+                                             value="#{instructoresBean.codigoInstructor}"
+                                             maxlength="30"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="experienciaAnios"
+                                               value="Años de experiencia"/>
+                                <h:inputText id="experienciaAnios"
+                                             value="#{instructoresBean.experienciaAnios}"
+                                             styleClass="form-control">
+                                    <f:validateLongRange minimum="0"
+                                                         maximum="60"/>
+                                </h:inputText>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="archivoCv"
+                                               value="Currículum vitae"/>
+                                <h:inputFile id="archivoCv"
+                                             value="#{instructoresBean.archivoCv}"
+                                             styleClass="form-control"/>
+                                <span class="field-help">
+                                    Seleccione el archivo del CV del instructor.
+                                </span>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- INFORMACIÓN LABORAL -->
+                    <section class="fd-card instructor-card">
+
+                        <div class="section-banner">
+                            <div>
+                                <span class="badge-pill">03</span>
+                                <h2>Información laboral</h2>
+                            </div>
+                        </div>
+
+                        <div class="instructor-grid">
+
+                            <div class="form-group">
+                                <h:outputLabel for="codigoFicha"
+                                               value="Código de ficha"/>
+                                <h:inputText id="codigoFicha"
+                                             value="#{instructoresBean.codigoFicha}"
+                                             maxlength="30"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="fechaIngreso"
+                                               value="Fecha de ingreso"/>
+                                <h:inputText id="fechaIngreso"
+                                             value="#{instructoresBean.fechaIngreso}"
+                                             styleClass="form-control"
+                                             pt:type="date"
+                                             xmlns:pt="jakarta.faces.passthrough"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="categoriaLicencia"
+                                               value="Categoría de licencia *"/>
+                                <h:selectOneMenu id="categoriaLicencia"
+                                                 value="#{instructoresBean.categoriaLicencia}"
+                                                 required="true"
+                                                 requiredMessage="Seleccione la categoría de licencia."
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""
+                                                  noSelectionOption="true"/>
+                                    <f:selectItem itemLabel="A-I"
+                                                  itemValue="A-I"/>
+                                    <f:selectItem itemLabel="A-IIa"
+                                                  itemValue="A-IIa"/>
+                                    <f:selectItem itemLabel="A-IIb"
+                                                  itemValue="A-IIb"/>
+                                    <f:selectItem itemLabel="A-IIIa"
+                                                  itemValue="A-IIIa"/>
+                                    <f:selectItem itemLabel="A-IIIb"
+                                                  itemValue="A-IIIb"/>
+                                    <f:selectItem itemLabel="A-IIIc"
+                                                  itemValue="A-IIIc"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="modalidadContrato"
+                                               value="Modalidad de contrato"/>
+                                <h:selectOneMenu id="modalidadContrato"
+                                                 value="#{instructoresBean.modalidadContrato}"
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""/>
+                                    <f:selectItem itemLabel="Planilla tiempo completo"
+                                                  itemValue="Planilla_TC"/>
+                                    <f:selectItem itemLabel="Planilla tiempo parcial"
+                                                  itemValue="Planilla_TP"/>
+                                    <f:selectItem itemLabel="Locación de servicios"
+                                                  itemValue="Locacion_Servicios"/>
+                                    <f:selectItem itemLabel="Temporal"
+                                                  itemValue="Temporal"/>
+                                    <f:selectItem itemLabel="Otro"
+                                                  itemValue="Otro"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="disponibilidadTurno"
+                                               value="Disponibilidad de turno"/>
+                                <h:selectOneMenu id="disponibilidadTurno"
+                                                 value="#{instructoresBean.disponibilidadTurno}"
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""/>
+                                    <f:selectItem itemLabel="Mañana"
+                                                  itemValue="Mañana"/>
+                                    <f:selectItem itemLabel="Tarde"
+                                                  itemValue="Tarde"/>
+                                    <f:selectItem itemLabel="Noche"
+                                                  itemValue="Noche"/>
+                                    <f:selectItem itemLabel="Completo"
+                                                  itemValue="Completo"/>
+                                    <f:selectItem itemLabel="Rotativo"
+                                                  itemValue="Rotativo"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="cursosAsignados"
+                                               value="Cursos asignados"/>
+                                <h:inputText id="cursosAsignados"
+                                             value="#{instructoresBean.cursosAsignados}"
+                                             maxlength="200"
+                                             styleClass="form-control"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- INFORMACIÓN FINANCIERA -->
+                    <section class="fd-card instructor-card">
+
+                        <div class="section-banner">
+                            <div>
+                                <span class="badge-pill">04</span>
+                                <h2>Información financiera</h2>
+                            </div>
+                        </div>
+
+                        <div class="instructor-grid">
+
+                            <div class="form-group">
+                                <h:outputLabel for="banco"
+                                               value="Banco"/>
+                                <h:inputText id="banco"
+                                             value="#{instructoresBean.banco}"
+                                             maxlength="100"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="numCuenta"
+                                               value="Número de cuenta"/>
+                                <h:inputText id="numCuenta"
+                                             value="#{instructoresBean.numCuenta}"
+                                             maxlength="50"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="cci"
+                                               value="CCI"/>
+                                <h:inputText id="cci"
+                                             value="#{instructoresBean.cci}"
+                                             maxlength="30"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="sistemaPension"
+                                               value="Sistema de pensión"/>
+                                <h:selectOneMenu id="sistemaPension"
+                                                 value="#{instructoresBean.sistemaPension}"
+                                                 styleClass="form-control">
+                                    <f:selectItem itemLabel="Seleccione..."
+                                                  itemValue=""/>
+                                    <f:selectItem itemLabel="No aplica"
+                                                  itemValue="No_Aplica"/>
+                                    <f:selectItem itemLabel="ONP"
+                                                  itemValue="ONP"/>
+                                    <f:selectItem itemLabel="AFP"
+                                                  itemValue="AFP"/>
+                                </h:selectOneMenu>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="nombreAfp"
+                                               value="Nombre de AFP"/>
+                                <h:inputText id="nombreAfp"
+                                             value="#{instructoresBean.nombreAfp}"
+                                             maxlength="100"
+                                             styleClass="form-control"/>
+                            </div>
+
+                            <div class="form-group">
+                                <h:outputLabel for="cuspp"
+                                               value="CUSPP"/>
+                                <h:inputText id="cuspp"
+                                             value="#{instructoresBean.cuspp}"
+                                             maxlength="30"
+                                             styleClass="form-control"/>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- ACCESO AL SISTEMA -->
+                    <section class="fd-card instructor-card">
+
+                        <div class="section-banner">
+                            <div>
+                                <span class="badge-pill">05</span>
+                                <h2>Acceso al sistema</h2>
+                            </div>
+                        </div>
+
+                        <div class="instructor-grid">
+
+                            <div class="form-group">
+                                <h:outputLabel for="password"
+                                               value="Contraseña *"/>
+                                <h:inputSecret id="password"
+                                               value="#{instructoresBean.password}"
+                                               required="true"
+                                               requiredMessage="Ingrese una contraseña."
+                                               redisplay="true"
+                                               styleClass="form-control"/>
+                                <span class="field-help">
+                                    Esta contraseña permitirá al instructor ingresar
+                                    a su cuenta.
+                                </span>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- BOTONES -->
+                    <div class="doc-actions">
+                        <h:commandButton value="Registrar instructor"
+                                         action="#{instructoresBean.registrarInstructor}"
+                                         styleClass="btn btn-primary"/>
+
+                        <h:commandButton value="Limpiar formulario"
+                                         action="#{instructoresBean.limpiarFormulario}"
+                                         immediate="true"
+                                         styleClass="btn btn-secondary"/>
+                    </div>
+
+                </h:form>
+
+            </h:panelGroup>
+
+            <!-- ACCESO RESTRINGIDO -->
+            <h:panelGroup layout="block"
+                          rendered="#{not sesionBean.esAdmin}"
+                          styleClass="fd-card instructor-restricted">
+
+                <h2>Acceso restringido</h2>
+                <p>
+                    No tienes permisos para registrar instructores.
+                    Esta función está disponible únicamente para el administrador.
+                </p>
+
+            </h:panelGroup>
+
+            <!-- LISTADO DE INSTRUCTORES -->
+            <section class="fd-card instructor-list-card">
+
+                <div class="section-banner">
+                    <div>
+                        <span class="badge-pill">LISTADO</span>
+                        <h2>Instructores registrados</h2>
+                    </div>
+                </div>
+
+                <h:form id="formListaInstructores">
+
+                    <div class="table-responsive">
+
+                        <h:dataTable value="#{instructoresBean.listaInstructores}"
+                                     var="instructor"
+                                     styleClass="table"
+                                     rendered="#{not empty instructoresBean.listaInstructores}">
+
+                            <h:column>
+                                <f:facet name="header">Documento</f:facet>
+                                #{instructor.dni}
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Nombres</f:facet>
+                                #{instructor.nombres}
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Apellidos</f:facet>
+                                #{instructor.apellidos}
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Categoría</f:facet>
+                                #{instructor.categoriaLicencia}
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Código</f:facet>
+                                #{instructor.codigoInstructor}
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Teléfono</f:facet>
+                                #{instructor.telefono}
+                            </h:column>
+
+                            <h:column>
+                                <f:facet name="header">Estado</f:facet>
+
+                                <h:outputText value="Activo"
+                                              rendered="#{instructor.activo}"
+                                              styleClass="estado-instructor estado-activo"/>
+
+                                <h:outputText value="Inactivo"
+                                              rendered="#{not instructor.activo}"
+                                              styleClass="estado-instructor estado-inactivo"/>
+                            </h:column>
+
+                        </h:dataTable>
+
+                    </div>
+
+                    <h:panelGroup layout="block"
+                                  rendered="#{empty instructoresBean.listaInstructores}"
+                                  styleClass="empty-state">
+                        No hay instructores registrados.
+                    </h:panelGroup>
+
+                </h:form>
+
+            </section>
+
+        </div>
+
+    </ui:define>
+
+</ui:composition>
